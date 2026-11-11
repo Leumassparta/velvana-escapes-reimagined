@@ -27,7 +27,7 @@ export const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppL
       // Ported pages build paths at runtime; matching happens against the route tree.
       to={url.pathname as never}
       search={(Object.keys(search).length ? search : undefined) as never}
-      hash={hash}
+      {...(hash ? { hash } : {})}
       {...props}
     >
       {children}

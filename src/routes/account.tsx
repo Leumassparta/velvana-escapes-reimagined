@@ -141,7 +141,10 @@ function AuthForm({ redirect }: { redirect?: string }) {
     e.preventDefault();
     setNotice(null);
     const email = formData.email.trim();
-    if (!email) return toast.error("Please enter your email.");
+    if (!email) {
+      toast.error("Please enter your email.");
+      return;
+    }
 
     setSubmitting(true);
     try {

@@ -60,9 +60,9 @@ export function bookingEmailHtml(input: {
   email: string;
   phone: string;
   escape: string;
-  date?: string;
-  travelers?: string;
-  message?: string;
+  date?: string | undefined;
+  travelers?: string | undefined;
+  message?: string | undefined;
 }) {
   const email = escapeHtml(input.email);
   return shell(`${HEADER}

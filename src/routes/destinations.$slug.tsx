@@ -19,15 +19,10 @@ export const Route = createFileRoute("/destinations/$slug")({
 });
 
 
-export async function generateStaticParams() {
-  return DESTINATIONS.map((d) => ({
-    slug: d.name.toLowerCase().replace(/\s+/g, "-"),
-  }));
-}
 
 
-function DestinationDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+function DestinationDetail() {
+  const { slug } = Route.useParams();
   const destination = DESTINATIONS.find(
     (d) => d.name.toLowerCase().replace(/\s+/g, "-") === slug
   );
