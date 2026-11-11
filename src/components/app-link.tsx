@@ -28,7 +28,7 @@ export const AppLink = forwardRef<HTMLAnchorElement, AppLinkProps>(function AppL
       to={url.pathname as never}
       search={(Object.keys(search).length ? search : undefined) as never}
       {...(hash ? { hash } : {})}
-      {...props}
+      {...(props as Record<string, unknown>)}
     >
       {children}
     </Link>

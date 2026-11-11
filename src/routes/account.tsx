@@ -129,7 +129,7 @@ function SignedInPanel() {
   );
 }
 
-function AuthForm({ redirect }: { redirect?: string }) {
+function AuthForm({ redirect }: { redirect?: string | undefined }) {
   const [mode, setMode] = useState<Mode>("login");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
