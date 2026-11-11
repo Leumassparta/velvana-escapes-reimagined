@@ -10,33 +10,420 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BookingRouteImport } from './routes/booking'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContinentsRouteImport } from './routes/continents'
+import { Route as EscapesRouteImport } from './routes/escapes'
+import { Route as ExperiencesRouteImport } from './routes/experiences'
+import { Route as FlightsRouteImport } from './routes/flights'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as HotelsRouteImport } from './routes/hotels'
+import { Route as LoyaltyRouteImport } from './routes/loyalty'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TravelInsuranceRouteImport } from './routes/travel-insurance'
+import { Route as VisaAssistanceRouteImport } from './routes/visa-assistance'
+import { Route as AuthenticatedCorporateRouteImport } from './routes/_authenticated/corporate'
+import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ContinentSlugRouteImport } from './routes/continent.$slug'
+import { Route as DestinationSlugRouteImport } from './routes/destination.$slug'
+import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
+import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as EscapeSlugRouteImport } from './routes/escape.$slug'
+import { Route as ExperienceSlugRouteImport } from './routes/experience.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingRoute = BookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContinentsRoute = ContinentsRouteImport.update({
+  id: '/continents',
+  path: '/continents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscapesRoute = EscapesRouteImport.update({
+  id: '/escapes',
+  path: '/escapes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperiencesRoute = ExperiencesRouteImport.update({
+  id: '/experiences',
+  path: '/experiences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlightsRoute = FlightsRouteImport.update({
+  id: '/flights',
+  path: '/flights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelsRoute = HotelsRouteImport.update({
+  id: '/hotels',
+  path: '/hotels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoyaltyRoute = LoyaltyRouteImport.update({
+  id: '/loyalty',
+  path: '/loyalty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TravelInsuranceRoute = TravelInsuranceRouteImport.update({
+  id: '/travel-insurance',
+  path: '/travel-insurance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaAssistanceRoute = VisaAssistanceRouteImport.update({
+  id: '/visa-assistance',
+  path: '/visa-assistance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCorporateRoute = AuthenticatedCorporateRouteImport.update({
+  id: '/corporate',
+  path: '/corporate',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContinentSlugRoute = ContinentSlugRouteImport.update({
+  id: '/continent/$slug',
+  path: '/continent/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinationSlugRoute = DestinationSlugRouteImport.update({
+  id: '/destination/$slug',
+  path: '/destination/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
+  id: '/destinations/',
+  path: '/destinations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
+  id: '/destinations/$slug',
+  path: '/destinations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscapeSlugRoute = EscapeSlugRouteImport.update({
+  id: '/escape/$slug',
+  path: '/escape/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceSlugRoute = ExperienceSlugRouteImport.update({
+  id: '/experience/$slug',
+  path: '/experience/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
+  '/booking': typeof BookingRoute
+  '/contact': typeof ContactRoute
+  '/continents': typeof ContinentsRoute
+  '/escapes': typeof EscapesRoute
+  '/experiences': typeof ExperiencesRoute
+  '/flights': typeof FlightsRoute
+  '/gallery': typeof GalleryRoute
+  '/hotels': typeof HotelsRoute
+  '/loyalty': typeof LoyaltyRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
+  '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
+  '/travel-insurance': typeof TravelInsuranceRoute
+  '/visa-assistance': typeof VisaAssistanceRoute
+  '/corporate': typeof AuthenticatedCorporateRoute
+  '/journal': typeof AuthenticatedJournalRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/continent/$slug': typeof ContinentSlugRoute
+  '/destination/$slug': typeof DestinationSlugRoute
+  '/destinations/$slug': typeof DestinationsSlugRoute
+  '/escape/$slug': typeof EscapeSlugRoute
+  '/experience/$slug': typeof ExperienceSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/destinations/': typeof DestinationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
+  '/booking': typeof BookingRoute
+  '/contact': typeof ContactRoute
+  '/continents': typeof ContinentsRoute
+  '/escapes': typeof EscapesRoute
+  '/experiences': typeof ExperiencesRoute
+  '/flights': typeof FlightsRoute
+  '/gallery': typeof GalleryRoute
+  '/hotels': typeof HotelsRoute
+  '/loyalty': typeof LoyaltyRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
+  '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
+  '/travel-insurance': typeof TravelInsuranceRoute
+  '/visa-assistance': typeof VisaAssistanceRoute
+  '/corporate': typeof AuthenticatedCorporateRoute
+  '/journal': typeof AuthenticatedJournalRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/continent/$slug': typeof ContinentSlugRoute
+  '/destination/$slug': typeof DestinationSlugRoute
+  '/destinations/$slug': typeof DestinationsSlugRoute
+  '/escape/$slug': typeof EscapeSlugRoute
+  '/experience/$slug': typeof ExperienceSlugRoute
+  '/blog': typeof BlogIndexRoute
+  '/destinations': typeof DestinationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
+  '/auth': typeof AuthRoute
+  '/booking': typeof BookingRoute
+  '/contact': typeof ContactRoute
+  '/continents': typeof ContinentsRoute
+  '/escapes': typeof EscapesRoute
+  '/experiences': typeof ExperiencesRoute
+  '/flights': typeof FlightsRoute
+  '/gallery': typeof GalleryRoute
+  '/hotels': typeof HotelsRoute
+  '/loyalty': typeof LoyaltyRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/reviews': typeof ReviewsRoute
+  '/services': typeof ServicesRoute
+  '/terms': typeof TermsRoute
+  '/travel-insurance': typeof TravelInsuranceRoute
+  '/visa-assistance': typeof VisaAssistanceRoute
+  '/_authenticated/corporate': typeof AuthenticatedCorporateRoute
+  '/_authenticated/journal': typeof AuthenticatedJournalRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/continent/$slug': typeof ContinentSlugRoute
+  '/destination/$slug': typeof DestinationSlugRoute
+  '/destinations/$slug': typeof DestinationsSlugRoute
+  '/escape/$slug': typeof EscapeSlugRoute
+  '/experience/$slug': typeof ExperienceSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/destinations/': typeof DestinationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/account'
+    | '/auth'
+    | '/booking'
+    | '/contact'
+    | '/continents'
+    | '/escapes'
+    | '/experiences'
+    | '/flights'
+    | '/gallery'
+    | '/hotels'
+    | '/loyalty'
+    | '/privacy'
+    | '/reset-password'
+    | '/reviews'
+    | '/services'
+    | '/terms'
+    | '/travel-insurance'
+    | '/visa-assistance'
+    | '/corporate'
+    | '/journal'
+    | '/blog/$slug'
+    | '/continent/$slug'
+    | '/destination/$slug'
+    | '/destinations/$slug'
+    | '/escape/$slug'
+    | '/experience/$slug'
+    | '/blog/'
+    | '/destinations/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/account'
+    | '/auth'
+    | '/booking'
+    | '/contact'
+    | '/continents'
+    | '/escapes'
+    | '/experiences'
+    | '/flights'
+    | '/gallery'
+    | '/hotels'
+    | '/loyalty'
+    | '/privacy'
+    | '/reset-password'
+    | '/reviews'
+    | '/services'
+    | '/terms'
+    | '/travel-insurance'
+    | '/visa-assistance'
+    | '/corporate'
+    | '/journal'
+    | '/blog/$slug'
+    | '/continent/$slug'
+    | '/destination/$slug'
+    | '/destinations/$slug'
+    | '/escape/$slug'
+    | '/experience/$slug'
+    | '/blog'
+    | '/destinations'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/about'
+    | '/account'
+    | '/auth'
+    | '/booking'
+    | '/contact'
+    | '/continents'
+    | '/escapes'
+    | '/experiences'
+    | '/flights'
+    | '/gallery'
+    | '/hotels'
+    | '/loyalty'
+    | '/privacy'
+    | '/reset-password'
+    | '/reviews'
+    | '/services'
+    | '/terms'
+    | '/travel-insurance'
+    | '/visa-assistance'
+    | '/_authenticated/corporate'
+    | '/_authenticated/journal'
+    | '/blog/$slug'
+    | '/continent/$slug'
+    | '/destination/$slug'
+    | '/destinations/$slug'
+    | '/escape/$slug'
+    | '/experience/$slug'
+    | '/blog/'
+    | '/destinations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
+  AuthRoute: typeof AuthRoute
+  BookingRoute: typeof BookingRoute
+  ContactRoute: typeof ContactRoute
+  ContinentsRoute: typeof ContinentsRoute
+  EscapesRoute: typeof EscapesRoute
+  ExperiencesRoute: typeof ExperiencesRoute
+  FlightsRoute: typeof FlightsRoute
+  GalleryRoute: typeof GalleryRoute
+  HotelsRoute: typeof HotelsRoute
+  LoyaltyRoute: typeof LoyaltyRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ReviewsRoute: typeof ReviewsRoute
+  ServicesRoute: typeof ServicesRoute
+  TermsRoute: typeof TermsRoute
+  TravelInsuranceRoute: typeof TravelInsuranceRoute
+  VisaAssistanceRoute: typeof VisaAssistanceRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  ContinentSlugRoute: typeof ContinentSlugRoute
+  DestinationSlugRoute: typeof DestinationSlugRoute
+  DestinationsSlugRoute: typeof DestinationsSlugRoute
+  EscapeSlugRoute: typeof EscapeSlugRoute
+  ExperienceSlugRoute: typeof ExperienceSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  DestinationsIndexRoute: typeof DestinationsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +435,262 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking': {
+      id: '/booking'
+      path: '/booking'
+      fullPath: '/booking'
+      preLoaderRoute: typeof BookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/continents': {
+      id: '/continents'
+      path: '/continents'
+      fullPath: '/continents'
+      preLoaderRoute: typeof ContinentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escapes': {
+      id: '/escapes'
+      path: '/escapes'
+      fullPath: '/escapes'
+      preLoaderRoute: typeof EscapesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiences': {
+      id: '/experiences'
+      path: '/experiences'
+      fullPath: '/experiences'
+      preLoaderRoute: typeof ExperiencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flights': {
+      id: '/flights'
+      path: '/flights'
+      fullPath: '/flights'
+      preLoaderRoute: typeof FlightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hotels': {
+      id: '/hotels'
+      path: '/hotels'
+      fullPath: '/hotels'
+      preLoaderRoute: typeof HotelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loyalty': {
+      id: '/loyalty'
+      path: '/loyalty'
+      fullPath: '/loyalty'
+      preLoaderRoute: typeof LoyaltyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travel-insurance': {
+      id: '/travel-insurance'
+      path: '/travel-insurance'
+      fullPath: '/travel-insurance'
+      preLoaderRoute: typeof TravelInsuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa-assistance': {
+      id: '/visa-assistance'
+      path: '/visa-assistance'
+      fullPath: '/visa-assistance'
+      preLoaderRoute: typeof VisaAssistanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/corporate': {
+      id: '/_authenticated/corporate'
+      path: '/corporate'
+      fullPath: '/corporate'
+      preLoaderRoute: typeof AuthenticatedCorporateRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/journal': {
+      id: '/_authenticated/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof AuthenticatedJournalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/continent/$slug': {
+      id: '/continent/$slug'
+      path: '/continent/$slug'
+      fullPath: '/continent/$slug'
+      preLoaderRoute: typeof ContinentSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destination/$slug': {
+      id: '/destination/$slug'
+      path: '/destination/$slug'
+      fullPath: '/destination/$slug'
+      preLoaderRoute: typeof DestinationSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinations/': {
+      id: '/destinations/'
+      path: '/destinations'
+      fullPath: '/destinations/'
+      preLoaderRoute: typeof DestinationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinations/$slug': {
+      id: '/destinations/$slug'
+      path: '/destinations/$slug'
+      fullPath: '/destinations/$slug'
+      preLoaderRoute: typeof DestinationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escape/$slug': {
+      id: '/escape/$slug'
+      path: '/escape/$slug'
+      fullPath: '/escape/$slug'
+      preLoaderRoute: typeof EscapeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience/$slug': {
+      id: '/experience/$slug'
+      path: '/experience/$slug'
+      fullPath: '/experience/$slug'
+      preLoaderRoute: typeof ExperienceSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCorporateRoute: typeof AuthenticatedCorporateRoute
+  AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCorporateRoute: AuthenticatedCorporateRoute,
+  AuthenticatedJournalRoute: AuthenticatedJournalRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
+  AuthRoute: AuthRoute,
+  BookingRoute: BookingRoute,
+  ContactRoute: ContactRoute,
+  ContinentsRoute: ContinentsRoute,
+  EscapesRoute: EscapesRoute,
+  ExperiencesRoute: ExperiencesRoute,
+  FlightsRoute: FlightsRoute,
+  GalleryRoute: GalleryRoute,
+  HotelsRoute: HotelsRoute,
+  LoyaltyRoute: LoyaltyRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ReviewsRoute: ReviewsRoute,
+  ServicesRoute: ServicesRoute,
+  TermsRoute: TermsRoute,
+  TravelInsuranceRoute: TravelInsuranceRoute,
+  VisaAssistanceRoute: VisaAssistanceRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  ContinentSlugRoute: ContinentSlugRoute,
+  DestinationSlugRoute: DestinationSlugRoute,
+  DestinationsSlugRoute: DestinationsSlugRoute,
+  EscapeSlugRoute: EscapeSlugRoute,
+  ExperienceSlugRoute: ExperienceSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  DestinationsIndexRoute: DestinationsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

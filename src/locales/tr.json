@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "home": "Ana Sayfa",
+    "destinations": "Destinasyonlar",
+    "experiences": "Deneyimler",
+    "services": "Hizmetler",
+    "gallery": "Galeri",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "booking": "Escape Rezervasyonu",
+    "search": "Ara",
+    "currency": "Para Birimi",
+    "language": "Dil",
+    "ourStory": "Our Story"
+  },
+  "hero": {
+    "tagline": "Escape. Explore. Experience.",
+    "title": "Escape. Explore. Experience.",
+    "subtitle": "Curating premium travel experiences around the world.",
+    "exploreEscapes": "Explore Escapes",
+    "discoverExperiences": "Discover Experiences"
+  },
+  "home": {
+    "companyIntro": {
+      "title": "Curating extraordinary journeys since day one.",
+      "description": "Velvana Escapes is a premium travel company specialising in curated African experiences. From the Kenyan coast to the savanna, from highland retreats to island sanctuaries — we design journeys that connect you with the extraordinary.",
+      "ourStory": "Our Story",
+      "startPlanning": "Start Planning"
+    },
+    "values": {
+      "title": "Vision, Mission & Values",
+      "vision": "Vision",
+      "visionText": "To be Africa's most trusted curator of premium travel experiences — where every journey transforms the traveller.",
+      "mission": "Mission",
+      "missionText": "To craft seamless, meaningful escapes that celebrate Africa's beauty, culture, and wildlife — while supporting local communities.",
+      "purpose": "Purpose",
+      "purposeText": "To make the extraordinary accessible. Every escape is designed to inspire, connect, and leave a lasting mark on your soul."
+    },
+    "coreValues": {
+      "title": "Built on intention.",
+      "intentionalCuration": "Intentional Curation",
+      "intentionalCurationText": "Every escape is carefully designed around the traveller — not the destination.",
+      "localConnection": "Local Connection",
+      "localConnectionText": "We partner with local guides and communities to ensure every experience is authentic.",
+      "effortlessLuxury": "Effortless Luxury",
+      "effortlessLuxuryText": "Premium doesn't mean complicated. We handle every detail so you can simply show up.",
+      "sustainableTravel": "Sustainable Travel",
+      "sustainableTravelText": "We respect the land, wildlife, and communities that make each escape unique."
+    },
+    "cta": {
+      "title": "Ready to experience the Velvana difference?",
+      "description": "Let's design a journey that tells your story.",
+      "startPlanning": "Start planning",
+      "getInTouch": "Get in touch"
+    },
+    "newsletter": {
+      "title": "Stay inspired.",
+      "description": "Sign up for our newsletter and receive curated travel stories, exclusive escape offers, and insider guides — straight to your inbox.",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe",
+      "subscribing": "Subscribing..."
+    }
+  },
+  "footer": {
+    "tagline": "Kaç. Keşfet. Deneyimle.",
+    "copyright": "© {year} Velvana Escapes. Tüm hakları saklıdır.",
+    "privacy": "Gizlilik",
+    "terms": "Şartlar"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Bir şeyler ters gitti",
+    "retry": "Tekrar dene",
+    "back": "Geri",
+    "viewAll": "Tümünü gör",
+    "learnMore": "Daha fazla bilgi",
+    "bookNow": "Şimdi rezervasyon yap",
+    "enquireNow": "Şimdi sor",
+    "from": "Başlangıç",
+    "duration": "Süre",
+    "price": "Fiyat",
+    "highlights": "Öne çıkanlar",
+    "included": "Dahil olanlar",
+    "notIncluded": "Dahil olmayanlar",
+    "reviews": "Yorumlar",
+    "readMore": "Devamını oku",
+    "explore": "Explore"
+  },
+  "destinations": {
+    "title": "Our Destinations",
+    "subtitle": "The world, curated by Velvana.",
+    "description": "Every destination is handpicked. Not by category — by character.",
+    "viewAll": "View all destinations",
+    "featured": "Handpicked destinations"
+  },
+  "escapes": {
+    "title": "Escapes",
+    "subtitle": "Journeys worth remembering.",
+    "description": "Carefully curated destinations and experiences designed for travellers who want to experience more than just a place.",
+    "search": "Search escapes...",
+    "allContinents": "All Continents",
+    "allDestinations": "All Destinations",
+    "noResults": "No escapes match your search."
+  },
+  "experiences": {
+    "title": "Experiences",
+    "subtitle": "Moments that make the journey.",
+    "description": "From sunrise safaris to cultural immersions — curated activities that transform travel into meaning.",
+    "search": "Search experiences...",
+    "all": "All",
+    "noResults": "No experiences match your search."
+  },
+  "about": {
+    "title": "About Velvana Escapes",
+    "subtitle": "We believe the journey matters.",
+    "story": "Our Story",
+    "vision": "Vision",
+    "mission": "Mission",
+    "purpose": "Purpose",
+    "coreValues": "Core Values"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Let's start a conversation.",
+    "description": "Tell us about your dream escape. We'll help bring it to life.",
+    "getInTouch": "Get in touch",
+    "phone": "Phone / WhatsApp",
+    "email": "Email",
+    "location": "Location",
+    "hours": "Hours",
+    "chatWhatsApp": "Chat on WhatsApp",
+    "sendMessage": "Send us a message",
+    "name": "Name",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending...",
+    "success": "Message sent! We'll get back to you within 24 hours."
+  },
+  "booking": {
+    "title": "Book an Escape",
+    "subtitle": "Somewhere worth going.",
+    "description": "Tell us where you want to go, how you want to feel, and we'll help create the journey around it.",
+    "preferredEscape": "Preferred Escape",
+    "preferredDate": "Preferred Date",
+    "travelers": "Number of Travelers",
+    "specialRequests": "Special Requests",
+    "requestBooking": "Request booking",
+    "submitting": "Submitting...",
+    "success": "Booking inquiry received! We'll confirm availability within 24 hours."
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Everything you need, in one place.",
+    "description": "From flights to loyalty rewards — we've built a complete travel experience around you."
+  }
+}

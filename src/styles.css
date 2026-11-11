@@ -1,9 +1,6 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -12,31 +9,17 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Velvana Design System (VDS) — ported from the original site.
+ * Brand tokens (--velvana-*) are exposed as bg-velvana-green, text-velvana-gold, etc.
  */
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -70,86 +53,200 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-velvana-green: var(--velvana-green);
+  --color-velvana-green-dark: var(--velvana-green-dark);
+  --color-velvana-green-light: var(--velvana-green-light);
+  --color-velvana-gold: var(--velvana-gold);
+  --color-velvana-gold-light: var(--velvana-gold-light);
+  --color-velvana-ivory: var(--velvana-ivory);
+  --color-velvana-white: var(--velvana-white);
+  --color-velvana-charcoal: var(--velvana-charcoal);
+  --color-velvana-muted: var(--velvana-muted);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-dark: var(--whatsapp-dark);
+
+  --font-heading: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.983 0.002 165.1);
+  --foreground: oklch(0.222 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.469 0.097 163.5);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.469 0.097 163.5);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.727 0.118 85.7);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.909 0.014 167.1);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 1rem;
+  --sidebar: oklch(0.294 0.032 19.1);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Velvana Brand */
+  --velvana-green: oklch(0.323 0.052 169.3);
+  --velvana-green-dark: oklch(0.259 0.04 170.9);
+  --velvana-green-light: oklch(0.406 0.068 167.8);
+  --velvana-gold: oklch(0.737 0.101 82.7);
+  --velvana-gold-light: oklch(0.824 0.094 87.5);
+  --velvana-ivory: oklch(0.97 0.011 89.7);
+  --velvana-white: oklch(1 0 0);
+  --velvana-charcoal: oklch(0.214 0.006 156.7);
+  --velvana-muted: oklch(0.555 0.012 145.4);
+  --whatsapp: oklch(0.627 0.17 149.2);
+  --whatsapp-dark: oklch(0.527 0.137 150.1);
+
+  --glow-gold: oklch(0.737 0.101 82.7 / 0.3);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.173 0.013 177.5);
+  --foreground: oklch(0.926 0.005 78.3);
+  --card: oklch(0.209 0.013 170.1);
+  --card-foreground: oklch(0.926 0.005 78.3);
+  --popover: oklch(0.209 0.013 170.1);
+  --popover-foreground: oklch(0.926 0.005 78.3);
+  --primary: oklch(0.737 0.101 82.7);
+  --primary-foreground: oklch(0.173 0.013 177.5);
+  --secondary: oklch(0.249 0.016 168.6);
+  --secondary-foreground: oklch(0.926 0.005 78.3);
+  --muted: oklch(0.249 0.016 168.6);
+  --muted-foreground: oklch(0.714 0.019 261.3);
+  --accent: oklch(0.737 0.101 82.7);
+  --accent-foreground: oklch(0.173 0.013 177.5);
   --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --border: oklch(0.282 0.022 166.6);
+  --input: oklch(0.249 0.016 168.6);
+  --ring: oklch(0.737 0.101 82.7);
+  --sidebar: oklch(0.209 0.013 170.1);
+  --sidebar-foreground: oklch(0.926 0.005 78.3);
+  --sidebar-primary: oklch(0.737 0.101 82.7);
+  --sidebar-primary-foreground: oklch(0.173 0.013 177.5);
+  --sidebar-accent: oklch(0.249 0.016 168.6);
+  --sidebar-accent-foreground: oklch(0.926 0.005 78.3);
+  --sidebar-border: oklch(0.282 0.022 166.6);
+  --sidebar-ring: oklch(0.737 0.101 82.7);
+
+  /* Velvana Brand Dark */
+  --velvana-green: oklch(0.737 0.101 82.7);
+  --velvana-green-dark: oklch(0.824 0.094 87.5);
+  --velvana-green-light: oklch(0.683 0.102 82.6);
+  --velvana-gold: oklch(0.824 0.094 87.5);
+  --velvana-gold-light: oklch(0.737 0.101 82.7);
+  --velvana-ivory: oklch(0.206 0.018 169.9);
+  --velvana-white: oklch(0.249 0.016 168.6);
+  --velvana-charcoal: oklch(0.926 0.005 78.3);
+  --velvana-muted: oklch(0.714 0.019 261.3);
+
+  --glow-gold: oklch(0.737 0.101 82.7 / 0.2);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.323 0.052 169.3 / 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 80%, oklch(0.737 0.101 82.7 / 0.05), transparent);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.737 0.101 82.7 / 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 80%, oklch(0.323 0.052 169.3 / 0.15), transparent);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-thumb { background: var(--velvana-green); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--velvana-green-dark); }
+
+  ::selection {
+    background: var(--velvana-gold);
+    color: var(--velvana-charcoal);
   }
 }
+
+/* Glassmorphism utility */
+.glass {
+  background: oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid oklch(1 0 0 / 0.2);
+}
+.dark .glass {
+  background: oklch(0 0 0 / 0.3);
+  border: 1px solid oklch(1 0 0 / 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--velvana-green), var(--velvana-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float { animation: float 3s ease-in-out infinite; }
+
+.glow { box-shadow: 0 0 20px var(--glow-gold); }
+.dark .glow { box-shadow: 0 0 30px var(--glow-gold); }
+
+.card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px oklch(0 0 0 / 0.1); }
+.dark .card-lift:hover { box-shadow: 0 12px 40px oklch(0 0 0 / 0.3); }
