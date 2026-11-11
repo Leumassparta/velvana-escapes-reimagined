@@ -1,0 +1,19 @@
+{
+  "source": "code-archive: velvana-escapes-development.zip (Next.js 16 + Prisma/Postgres + NextAuth + Stripe + Resend)",
+  "capabilities": [
+    {"capability": "code: 46 pages, navbar/footer, i18n (20 languages), currency switching, dark mode, WhatsApp + assistant widgets", "source": "src/app, src/components, src/contexts, src/locales", "outcome": "migrate", "status": "in_progress", "next_action": "Port pages to TanStack routes"},
+    {"capability": "assets: 19 photos + logo emblem", "source": "public/images, public/logos", "outcome": "migrate", "status": "in_progress", "next_action": "Upload via lovable-assets"},
+    {"capability": "schema: 12 Prisma models", "source": "prisma/schema.prisma", "outcome": "migrate", "status": "in_progress", "next_action": "Recreate in Lovable Cloud with RLS"},
+    {"capability": "records: catalog (continents, destinations, experiences, escapes, days, blog), bookings, reviews, journal, loyalty, newsletter", "source": "Postgres via Prisma (DATABASE_URL)", "outcome": "migrate", "status": "pending", "next_action": "Request CSV/JSON exports per table after preview"},
+    {"capability": "auth identities: NextAuth credentials + Google", "source": "src/lib/auth.ts, User table", "outcome": "migrate", "status": "pending", "next_action": "Replace with Lovable Cloud email/password + Google; request User export (id, email, name, role)"},
+    {"capability": "authorization: own journal entries, own loyalty, reviews require sign-in, corporate dashboard", "source": "src/app/api/*", "outcome": "migrate", "status": "in_progress", "next_action": "RLS + roles table; corporate dashboard restricted to admins"},
+    {"capability": "email: Resend contact/booking/newsletter emails", "source": "src/lib/email.ts", "outcome": "preserve", "status": "in_progress", "next_action": "Server functions calling Resend; needs RESEND_API_KEY, CONTACT_INBOX_EMAIL, CONTACT_FROM_EMAIL"},
+    {"capability": "payments: Stripe Checkout deposit session", "source": "src/lib/stripe.ts, /api/stripe/create-checkout", "outcome": "preserve", "status": "in_progress", "next_action": "Server function calling Stripe API; needs STRIPE_SECRET_KEY"},
+    {"capability": "exchange rates: exchangerate-api.com with fallback", "source": "/api/exchange-rates", "outcome": "preserve", "status": "in_progress", "next_action": "Server function; optional EXCHANGE_RATE_API_KEY"},
+    {"capability": "public endpoints: /api/* JSON routes", "source": "src/app/api", "outcome": "migrate", "status": "in_progress", "next_action": "Only called by the app itself; replaced by server functions"},
+    {"capability": "webhooks/schedules", "source": "none found (STRIPE_WEBHOOK_SECRET declared but no handler)", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "secrets", "source": ".env.example", "outcome": "preserve", "status": "pending", "next_action": "Request RESEND_API_KEY, STRIPE_SECRET_KEY via secure form when verifying"},
+    {"capability": "cutover: domain velvanaescapes.com, Stripe success/cancel URLs", "source": "layout.tsx, stripe.ts", "outcome": "pending", "status": "pending", "next_action": "Connect domain after publish"},
+    {"capability": "verification", "source": "-", "outcome": "pending", "status": "pending", "next_action": "Build, routes, CRUD flow"}
+  ]
+}

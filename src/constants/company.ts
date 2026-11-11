@@ -1,0 +1,31 @@
+export const COMPANY = {
+  name: "Velvana Escapes",
+  tagline: "Escape. Explore. Experience.",
+  slogan: "Curating premium travel experiences around the world.",
+  email: "hello@velvanaescapes.com",
+  phone: "+254792404738",
+  instagram: "https://www.instagram.com/velvanaescapes",
+  facebook: "https://www.facebook.com/share/1HFDRMcKdm/",
+  threads: "https://www.threads.com/@velvanaescapes",
+  tiktok: "https://www.tiktok.com/@velvana.escapes",
+  telegram: "https://t.me/velvanaescapes",
+  x: "https://x.com/velvanaescapes",
+  pinterest: "https://pin.it/3lCfOAkzg",
+  youtube: "https://www.youtube.com/@VelvanaEscapes",
+  linkedin: "https://www.linkedin.com/company/velvana-escapes/",
+  whatsapp: "https://whatsapp.com/channel/0029VbBVijX3AzNTUXcIZ62B",
+  address: "Nairobi, Kenya",
+};
+
+export const SOCIAL_LINKS = [
+  { name: "Instagram", url: COMPANY.instagram, icon: "instagram" },
+  { name: "Facebook", url: COMPANY.facebook, icon: "facebook" },
+  { name: "Threads", url: COMPANY.threads, icon: "threads" },
+  { name: "TikTok", url: COMPANY.tiktok, icon: "tiktok" },
+  { name: "Telegram", url: COMPANY.telegram, icon: "telegram" },
+  { name: "X", url: COMPANY.x, icon: "x" },
+  { name: "Pinterest", url: COMPANY.pinterest, icon: "pinterest" },
+  { name: "YouTube", url: COMPANY.youtube, icon: "youtube" },
+  { name: "LinkedIn", url: COMPANY.linkedin, icon: "linkedin" },
+  { name: "WhatsApp", url: COMPANY.whatsapp, icon: "whatsapp" },
+];
