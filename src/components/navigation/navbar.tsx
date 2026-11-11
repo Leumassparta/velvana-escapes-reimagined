@@ -161,7 +161,7 @@ export function Navbar() {
 
             <Link
               href="/booking"
-              className="rounded-full bg-velvana-green px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-green-dark hover:shadow-lg"
+              className="whitespace-nowrap rounded-full bg-velvana-green px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-green-dark hover:shadow-lg"
             >
               {t("nav.booking")}
             </Link>
