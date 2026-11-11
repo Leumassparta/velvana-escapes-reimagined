@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Image } from "@/components/media/image";
+import { resolveMedia } from "@/lib/media";
 import { AppLink as Link } from "@/components/app-link";
 import { ArrowRight, ArrowDown, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
@@ -373,7 +374,10 @@ function Home() {
 
       {/* CTA */}
       <section className="relative overflow-hidden bg-velvana-green py-24 text-white sm:py-32">
-        <div className="absolute inset-0 bg-[url('/images/IMG-20260810-WA0008.jpg')] bg-cover bg-center opacity-20" />
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{ backgroundImage: `url(${resolveMedia("/images/IMG-20260810-WA0008.jpg")})` }}
+        />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">

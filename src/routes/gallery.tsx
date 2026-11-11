@@ -67,9 +67,9 @@ function GalleryPage() {
           </div>
 
           <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {photos.map((image) => (
+            {photos.map((image, index) => (
               <div
-                key={image.src}
+                key={`${image.src}-${index}`}
                 className="group relative aspect-square overflow-hidden rounded-2xl"
               >
                 <Image
@@ -133,9 +133,9 @@ function GalleryPage() {
           </div>
 
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {drone.map((image) => (
+            {drone.map((image, index) => (
               <div
-                key={image.src}
+                key={`${image.src}-${index}`}
                 className="group relative aspect-video overflow-hidden rounded-2xl"
               >
                 <Image
