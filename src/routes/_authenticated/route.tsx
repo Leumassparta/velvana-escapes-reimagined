@@ -11,5 +11,10 @@ export const Route = createFileRoute("/_authenticated")({
     }
     return { user: data.user };
   },
+  pendingComponent: () => (
+    <div className="flex min-h-screen items-center justify-center bg-velvana-ivory">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-velvana-green border-t-transparent" />
+    </div>
+  ),
   component: () => <Outlet />,
 });
