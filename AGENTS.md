@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Velvana Escapes)
+
+- Pages ported from the original Next.js site use `AppLink` (`@/components/app-link`, plain `href` strings with optional `?query`) and `Image` (`@/components/media/image`); new code may use typed TanStack `Link`. Why: keeps ported markup intact while routing through TanStack.
+- Media keeps its original `/images/...` paths in code and database rows; `resolveMedia` in `src/lib/media.ts` maps them to hosted asset URLs. Why: imported catalog records reference those paths.
+- Public catalog reads go through server functions in `src/lib/catalog.functions.ts` using the anon client from `src/lib/supabase-public.ts`, aliasing snake_case columns to the camelCase names the pages use. Why: SSR + SEO without privileged keys.
+- Form submissions (contact, booking, newsletter) are saved to the database first, then emailed via the Resend connector; a failed email must never lose a submission.
+- Roles live in `public.user_roles` (checked with `has_role`); the corporate dashboard is admin-only and enforced in its server function. Why: the original allowed any signed-in user to see all bookings.
+- Original user IDs are kept in `profiles.legacy_id` (service-role writes only); review author names are copied onto `reviews` by trigger so reviews can be public without exposing profiles.
+- Theme, language and currency choices load from localStorage after hydration, never in `useState` initializers. Why: avoids SSR hydration mismatches.
