@@ -2,7 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { createPublicSupabase } from "@/lib/supabase-public";
-import { bookingEmailHtml, contactEmailHtml, newsletterWelcomeHtml } from "@/lib/email-templates";
+import {
+  SERVICE_LABELS,
+  bookingEmailHtml,
+  contactEmailHtml,
+  customerConfirmationHtml,
+  newsletterWelcomeHtml,
+  serviceRequestEmailHtml,
+} from "@/lib/email-templates";
 
 /*
  * Contact, booking and newsletter forms. Every submission is saved in the database first,
@@ -46,6 +53,10 @@ async function sendEmail(message: { to: string[]; subject: string; html: string;
   }
 }
 
+function siteOrigin() {
+  return new URL(getRequest().url).origin;
+}
+
 function inboxAddress() {
   return process.env["CONTACT_INBOX_EMAIL"] || "hello@velvanaescapes.com";
 }
@@ -79,6 +90,18 @@ export const submitContact = createServerFn({ method: "POST" })
       subject: `New Contact: ${data.subject}`,
       html: contactEmailHtml(data),
       replyTo: data.email,
+    });
+    await sendEmail({
+      to: [data.email],
+      subject: "We've received your message — Velvana Escapes",
+      html: customerConfirmationHtml({
+        name: data.name,
+        heading: "Thank you for getting in touch",
+        intro: "We've received your message and a member of our team will get back to you within 24 hours.",
+        summary: [["Subject", data.subject]],
+        siteUrl: siteOrigin(),
+      }),
+      replyTo: inboxAddress(),
     });
     return { message: "Message sent successfully! We'll get back to you within 24 hours." };
   });
@@ -124,6 +147,22 @@ export const submitBooking = createServerFn({ method: "POST" })
       html: bookingEmailHtml(data),
       replyTo: data.email,
     });
+    await sendEmail({
+      to: [data.email],
+      subject: `Your booking request: ${data.escape}`,
+      html: customerConfirmationHtml({
+        name: data.name,
+        heading: "Your booking request is in",
+        intro: "Thank you for choosing Velvana Escapes. We've received your request and will confirm availability within 24 hours.",
+        summary: [
+          ["Escape", data.escape],
+          ["Preferred date", data.date ?? ""],
+          ["Travellers", data.travelers ?? ""],
+        ],
+        siteUrl: siteOrigin(),
+      }),
+      replyTo: inboxAddress(),
+    });
     return { message: "Booking inquiry received! We'll confirm availability within 24 hours." };
   });
 
@@ -139,7 +178,7 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
       throw new Error("Failed to subscribe. Please try again.");
     }
     if (!alreadySubscribed) {
-      const origin = new URL(getRequest().url).origin;
+      const origin = siteOrigin();
       await sendEmail({
         to: [normalized],
         subject: "Welcome to Velvana Escapes!",
@@ -147,4 +186,58 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
       });
     }
     return { message: "Welcome to the Velvana family! Check your inbox." };
+  });
+
+const serviceKind = z.enum(["flights", "hotels", "visa", "insurance"]);
+
+export const serviceRequestSchema = z.object({
+  service: serviceKind,
+  name: z.string().trim().min(1, "Please enter your name").max(200),
+  email,
+  phone: z.string().trim().max(50).optional(),
+  /** Service-specific answers as label/value pairs (e.g. "From" → "Nairobi"). */
+  fields: z
+    .array(z.tuple([z.string().trim().min(1).max(80), z.string().trim().max(300)]))
+    .max(12),
+  message: z.string().trim().max(5000).optional(),
+});
+
+/** Request forms on the Flights, Hotels, Visa Assistance and Travel Insurance pages. */
+export const submitServiceRequest = createServerFn({ method: "POST" })
+  .inputValidator((input: z.input<typeof serviceRequestSchema>) => serviceRequestSchema.parse(input))
+  .handler(async ({ data }) => {
+    const label = SERVICE_LABELS[data.service];
+    const sb = createPublicSupabase();
+    const { error } = await sb.from("inquiries").insert({
+      kind: data.service,
+      name: data.name,
+      email: data.email,
+      phone: data.phone || null,
+      subject: `${label} request`,
+      message: data.message || null,
+      details: Object.fromEntries(data.fields),
+    });
+    if (error) {
+      console.error("Service request save error:", error.message);
+      throw new Error("Failed to send your request. Please try again.");
+    }
+    await sendEmail({
+      to: [inboxAddress()],
+      subject: `New ${label} Request from ${data.name}`,
+      html: serviceRequestEmailHtml({ ...data, phone: data.phone, message: data.message }),
+      replyTo: data.email,
+    });
+    await sendEmail({
+      to: [data.email],
+      subject: `We've received your ${label.toLowerCase()} request — Velvana Escapes`,
+      html: customerConfirmationHtml({
+        name: data.name,
+        heading: `Your ${label.toLowerCase()} request is in`,
+        intro: "Thank you for reaching out. Our travel team has your details and will be in touch shortly.",
+        summary: data.fields,
+        siteUrl: siteOrigin(),
+      }),
+      replyTo: inboxAddress(),
+    });
+    return { message: "Request received! Our team will be in touch shortly." };
   });

@@ -1,7 +1,11 @@
 
 import { useState, useEffect, useRef } from "react";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import ReactMarkdown from "react-markdown";
+import { AppLink } from "@/components/app-link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, Bot } from "lucide-react";
+import { X, Send, Bot, Square } from "lucide-react";
 import { COMPANY } from "@/constants/company";
 
 const suggestions = [
@@ -11,12 +15,11 @@ const suggestions = [
   "Visa requirements for Tanzania",
 ];
 
-const aiResponses: Record<string, string> = {
-  "Plan a 5-day coastal escape": "A 5-day coastal escape sounds wonderful! I recommend starting in Diani Beach for 2 days of relaxation, then heading to Lamu for 3 days of culture and history. Would you like me to check availability and pricing?",
-  "Best time to visit Masai Mara": "The best time to visit Masai Mara is July through October for the Great Migration. For fewer crowds and lush landscapes, January through March is excellent. Would you like me to suggest specific dates?",
-  "Luxury safari recommendations": "For luxury safaris, I recommend our Wild Horizons and The African Wild packages. Both include 5-star bush camps, private guides, and exclusive game drives. Shall I check availability?",
-  "Visa requirements for Tanzania": "Most nationalities can obtain a visa on arrival in Tanzania ($50 USD) or apply online via the e-visa portal. The East African Tourist Visa ($100) covers Kenya, Uganda, and Rwanda. Need help with your application?",
-};
+function textOf(message: UIMessage) {
+  return message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+}
+
+const GREETING = `Hi! I'm ${COMPANY.name}'s AI travel assistant. How can I help you plan your next escape?`;
 
 export function AIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,31 +33,36 @@ export function AIAssistant() {
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
-  const [messages, setMessages] = useState<{ role: "user" | "assistant"; text: string }[]>([
-    { role: "assistant", text: `Hi! I'm ${COMPANY.name}'s AI travel assistant. How can I help you plan your next escape?` },
-  ]);
   const [input, setInput] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { messages, sendMessage, status, stop } = useChat({
+    transport: new DefaultChatTransport({ api: "/api/public/assistant" }),
+    onError: (error) => {
+      let text = error.message;
+      try {
+        const parsed = JSON.parse(text) as { error?: string };
+        if (parsed.error) text = parsed.error;
+      } catch {
+        // not JSON
+      }
+      setChatError(text || "Sorry, something went wrong. Please try again.");
+    },
+  });
+  const busy = status === "submitted" || status === "streaming";
+  const lastMessage = messages[messages.length - 1];
+  const waiting = busy && (!lastMessage || lastMessage.role === "user" || !textOf(lastMessage));
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, waiting]);
 
-  const handleSend = async (text?: string) => {
-    const message = text || input;
-    if (!message.trim()) return;
-
-    setMessages((prev) => [...prev, { role: "user", text: message }]);
+  const handleSend = (text?: string) => {
+    const message = (text || input).trim();
+    if (!message || busy) return;
+    setChatError(null);
     setInput("");
-    setIsTyping(true);
-
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    const response = aiResponses[message] || `That's a great question! I'd love to help you with that. For detailed planning, I recommend reaching out to our team at ${COMPANY.email} or using the booking form. Is there something specific I can assist with?`;
-
-    setMessages((prev) => [...prev, { role: "assistant", text: response }]);
-    setIsTyping(false);
+    void sendMessage({ text: message });
   };
 
   return (
@@ -91,23 +99,57 @@ export function AIAssistant() {
               </div>
 
               <div className="flex-1 overflow-y-auto px-4 py-4">
-                {messages.map((msg, index) => (
-                  <div
-                    key={index}
-                    className={`mb-4 ${msg.role === "user" ? "text-right" : "text-left"}`}
-                  >
-                    <div
-                      className={`inline-block max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
-                        msg.role === "user"
-                          ? "bg-velvana-green text-white"
-                          : "bg-velvana-ivory text-velvana-charcoal"
-                      }`}
-                    >
-                      {msg.text}
+                <div className="mb-4 text-left">
+                  <div className="inline-block max-w-[85%] rounded-2xl bg-velvana-ivory px-4 py-3 text-sm text-velvana-charcoal">
+                    {GREETING}
+                  </div>
+                </div>
+                {messages.map((msg) => {
+                  const text = textOf(msg);
+                  if (!text) return null;
+                  return (
+                    <div key={msg.id} className={`mb-4 ${msg.role === "user" ? "text-right" : "text-left"}`}>
+                      <div
+                        className={`inline-block max-w-[85%] rounded-2xl px-4 py-3 text-left text-sm ${
+                          msg.role === "user"
+                            ? "whitespace-pre-wrap bg-velvana-green text-white"
+                            : "bg-velvana-ivory text-velvana-charcoal"
+                        }`}
+                      >
+                        {msg.role === "user" ? (
+                          text
+                        ) : (
+                          <div className="space-y-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_strong]:font-semibold">
+                            <ReactMarkdown
+                              components={{
+                                a: ({ href, children }) =>
+                                  href && href.startsWith("/") ? (
+                                    <AppLink href={href} onClick={() => setIsOpen(false)} className="font-medium text-velvana-green underline underline-offset-2">
+                                      {children}
+                                    </AppLink>
+                                  ) : (
+                                    <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-velvana-green underline underline-offset-2">
+                                      {children}
+                                    </a>
+                                  ),
+                              }}
+                            >
+                              {text}
+                            </ReactMarkdown>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+                {chatError && (
+                  <div className="mb-4 text-left" role="alert">
+                    <div className="inline-block max-w-[85%] rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                      {chatError}
                     </div>
                   </div>
-                ))}
-                {isTyping && (
+                )}
+                {waiting && (
                   <div className="mb-4 text-left">
                     <div className="inline-block rounded-2xl bg-velvana-ivory px-4 py-3 text-sm text-velvana-muted">
                       <span className="inline-flex gap-1">
@@ -127,6 +169,7 @@ export function AIAssistant() {
                     <button
                       key={suggestion}
                       onClick={() => handleSend(suggestion)}
+                      disabled={busy}
                       className="whitespace-nowrap rounded-full border border-velvana-charcoal/10 px-3 py-1.5 text-xs text-velvana-muted transition-colors hover:border-velvana-green hover:text-velvana-green"
                     >
                       {suggestion}
@@ -144,14 +187,28 @@ export function AIAssistant() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask me anything..."
+                    maxLength={2000}
+                    aria-label="Message the travel assistant"
                     className="flex-1 rounded-full border border-velvana-charcoal/10 bg-transparent px-4 py-2.5 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
                   />
-                  <button
-                    type="submit"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-green text-white transition-colors hover:bg-velvana-green-dark"
-                  >
-                    <Send size={16} />
-                  </button>
+                  {busy ? (
+                    <button
+                      type="button"
+                      onClick={() => void stop()}
+                      aria-label="Stop answer"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-green text-white transition-colors hover:bg-velvana-green-dark"
+                    >
+                      <Square size={14} />
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      aria-label="Send message"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-green text-white transition-colors hover:bg-velvana-green-dark"
+                    >
+                      <Send size={16} />
+                    </button>
+                  )}
                 </form>
               </div>
             </motion.div>

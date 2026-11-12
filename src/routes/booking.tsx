@@ -19,7 +19,6 @@ const bookingSearch = z.object({
   escape: z.string().optional(),
   destination: z.string().optional(),
   experience: z.string().optional(),
-  payment: z.string().optional(),
 });
 
 export const Route = createFileRoute("/booking")({

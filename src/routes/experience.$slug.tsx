@@ -86,7 +86,7 @@ function ExperiencePage() {
               <span>/</span>
               {experience.destination && (
                 <>
-                  <Link href={`/destination/${experience.destination.slug}`} className="hover:text-white">
+                  <Link href={`/destinations/${experience.destination.slug}`} className="hover:text-white">
                     {experience.destination.name}
                   </Link>
                   <span>/</span>

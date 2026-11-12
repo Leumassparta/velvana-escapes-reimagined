@@ -75,7 +75,7 @@ function BlogPostPage() {
               <ArrowLeft size={16} /> All stories
             </Link>
             {post.destination && (
-              <Link href={`/destination/${post.destination.slug}`} className="text-velvana-green underline">
+              <Link href={`/destinations/${post.destination.slug}`} className="text-velvana-green underline">
                 Explore {post.destination.name}
               </Link>
             )}

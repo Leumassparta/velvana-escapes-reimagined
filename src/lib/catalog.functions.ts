@@ -324,3 +324,20 @@ export const searchCatalog = createServerFn({ method: "GET" })
       total: results.destinations.length + results.posts.length + results.experiences.length,
     };
   });
+
+/** Destinations page: every continent and destination, so the page can filter by continent. */
+export const listDestinationsPage = createServerFn({ method: "GET" }).handler(async () => {
+  const sb = createPublicSupabase();
+  const [continents, destinations] = await Promise.all([
+    sb.from("continents").select("id, name, slug, description").order("sort_order", { ascending: true }),
+    sb
+      .from("destinations")
+      .select(
+        "id, name, slug, region, country, shortDescription:short_description, image, highlights, continent:continents(name, slug)",
+      )
+      .order("sort_order", { ascending: true }),
+  ]);
+  if (continents.error) fail("continents", continents.error);
+  if (destinations.error) fail("destinations", destinations.error);
+  return { continents: continents.data ?? [], destinations: destinations.data ?? [] };
+});

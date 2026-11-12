@@ -84,10 +84,13 @@ export type Database = {
           escape_id: string | null
           experience_id: string | null
           id: string
+          inquiry_id: string | null
+          points_awarded: number
           special_requests: string | null
           status: string
           stripe_payment_intent_id: string | null
           stripe_session_id: string | null
+          title: string | null
           travelers: number
           updated_at: string
           user_id: string
@@ -101,10 +104,13 @@ export type Database = {
           escape_id?: string | null
           experience_id?: string | null
           id?: string
+          inquiry_id?: string | null
+          points_awarded?: number
           special_requests?: string | null
           status?: string
           stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
+          title?: string | null
           travelers?: number
           updated_at?: string
           user_id: string
@@ -118,10 +124,13 @@ export type Database = {
           escape_id?: string | null
           experience_id?: string | null
           id?: string
+          inquiry_id?: string | null
+          points_awarded?: number
           special_requests?: string | null
           status?: string
           stripe_payment_intent_id?: string | null
           stripe_session_id?: string | null
+          title?: string | null
           travelers?: number
           updated_at?: string
           user_id?: string
@@ -146,6 +155,13 @@ export type Database = {
             columns: ["experience_id"]
             isOneToOne: false
             referencedRelation: "experiences"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_inquiry_id_fkey"
+            columns: ["inquiry_id"]
+            isOneToOne: false
+            referencedRelation: "inquiries"
             referencedColumns: ["id"]
           },
           {
@@ -505,6 +521,7 @@ export type Database = {
       }
       inquiries: {
         Row: {
+          admin_notes: string | null
           created_at: string
           details: Json
           email: string
@@ -513,9 +530,12 @@ export type Database = {
           message: string | null
           name: string
           phone: string | null
+          status: string
           subject: string | null
+          updated_at: string
         }
         Insert: {
+          admin_notes?: string | null
           created_at?: string
           details?: Json
           email: string
@@ -524,9 +544,12 @@ export type Database = {
           message?: string | null
           name: string
           phone?: string | null
+          status?: string
           subject?: string | null
+          updated_at?: string
         }
         Update: {
+          admin_notes?: string | null
           created_at?: string
           details?: Json
           email?: string
@@ -535,7 +558,9 @@ export type Database = {
           message?: string | null
           name?: string
           phone?: string | null
+          status?: string
           subject?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -683,6 +708,7 @@ export type Database = {
           experience_id: string | null
           id: string
           rating: number
+          status: string
           title: string | null
           updated_at: string
           user_id: string
@@ -697,6 +723,7 @@ export type Database = {
           experience_id?: string | null
           id?: string
           rating: number
+          status?: string
           title?: string | null
           updated_at?: string
           user_id: string
@@ -711,6 +738,7 @@ export type Database = {
           experience_id?: string | null
           id?: string
           rating?: number
+          status?: string
           title?: string | null
           updated_at?: string
           user_id?: string
@@ -779,6 +807,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      loyalty_tier_for: { Args: { _points: number }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "customer" | "traveler"

@@ -4,8 +4,8 @@ import { Image } from "@/components/media/image";
 import { Plane, Calendar, Users } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/home/footer";
-import { VelvanaButton } from "@/components/ui/velvana-button";
 import { Input } from "@/components/ui/input";
+import { ServiceRequestForm } from "@/components/forms/service-request-form";
 
 export const Route = createFileRoute("/flights")({
   head: () => ({
@@ -22,6 +22,12 @@ export const Route = createFileRoute("/flights")({
 
 function FlightsPage() {
   const [tripType, setTripType] = useState("roundtrip");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [departure, setDeparture] = useState("");
+  const [returnDate, setReturnDate] = useState("");
+  const [passengers, setPassengers] = useState("1");
+  const [cabin, setCabin] = useState("Economy");
 
   return (
     <main id="main-content">
@@ -60,6 +66,7 @@ function FlightsPage() {
           <div className="mx-auto max-w-4xl rounded-2xl border border-velvana-charcoal/5 bg-white p-8 shadow-sm">
             <div className="flex flex-wrap gap-4">
               <button
+                type="button"
                 onClick={() => setTripType("roundtrip")}
                 className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
                   tripType === "roundtrip"
@@ -70,6 +77,7 @@ function FlightsPage() {
                 Round Trip
               </button>
               <button
+                type="button"
                 onClick={() => setTripType("oneway")}
                 className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
                   tripType === "oneway"
@@ -91,6 +99,9 @@ function FlightsPage() {
                     <Plane size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-velvana-muted" />
                     <Input
                       placeholder="Departure city or airport"
+                      value={from}
+                      onChange={(e) => setFrom(e.target.value)}
+                      maxLength={120}
                       className="h-12 pl-11"
                     />
                   </div>
@@ -103,6 +114,9 @@ function FlightsPage() {
                     <Plane size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-velvana-muted rotate-45" />
                     <Input
                       placeholder="Destination city or airport"
+                      value={to}
+                      onChange={(e) => setTo(e.target.value)}
+                      maxLength={120}
                       className="h-12 pl-11"
                     />
                   </div>
@@ -118,6 +132,8 @@ function FlightsPage() {
                     <Calendar size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-velvana-muted" />
                     <Input
                       type="date"
+                      value={departure}
+                      onChange={(e) => setDeparture(e.target.value)}
                       className="h-12 pl-11"
                     />
                   </div>
@@ -131,6 +147,8 @@ function FlightsPage() {
                       <Calendar size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-velvana-muted" />
                       <Input
                         type="date"
+                        value={returnDate}
+                        onChange={(e) => setReturnDate(e.target.value)}
                         className="h-12 pl-11"
                       />
                     </div>
@@ -145,12 +163,12 @@ function FlightsPage() {
                   </label>
                   <div className="relative mt-2">
                     <Users size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-velvana-muted" />
-                    <select className="h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-transparent px-4 pl-11 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20">
+                    <select value={passengers} onChange={(e) => setPassengers(e.target.value)} className="h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-transparent px-4 pl-11 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20">
                       <option value="1">1 Passenger</option>
                       <option value="2">2 Passengers</option>
                       <option value="3">3 Passengers</option>
                       <option value="4">4 Passengers</option>
-                      <option value="5">5+ Passengers</option>
+                      <option value="5+">5+ Passengers</option>
                     </select>
                   </div>
                 </div>
@@ -159,19 +177,35 @@ function FlightsPage() {
                     Class
                   </label>
                   <div className="relative mt-2">
-                    <select className="h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-transparent px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20">
-                      <option value="economy">Economy</option>
-                      <option value="premium">Premium Economy</option>
-                      <option value="business">Business</option>
-                      <option value="first">First Class</option>
+                    <select value={cabin} onChange={(e) => setCabin(e.target.value)} className="h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-transparent px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20">
+                      <option value="Economy">Economy</option>
+                      <option value="Premium Economy">Premium Economy</option>
+                      <option value="Business">Business</option>
+                      <option value="First Class">First Class</option>
                     </select>
                   </div>
                 </div>
               </div>
 
-              <VelvanaButton className="w-full" icon>
-                Search Flights
-              </VelvanaButton>
+              <div className="border-t border-velvana-charcoal/5 pt-6">
+                <p className="mb-6 text-sm text-velvana-muted">
+                  Tell us where to reach you and our team will send you the best flight options.
+                </p>
+                <ServiceRequestForm
+                  service="flights"
+                  submitLabel="Request flight options"
+                  validate={() => (!from.trim() || !to.trim() || !departure ? "Please add where you're flying from, to, and your departure date." : null)}
+                  fields={[
+                    ["Trip type", tripType === "roundtrip" ? "Round trip" : "One way"],
+                    ["From", from],
+                    ["To", to],
+                    ["Departure", departure],
+                    ...(tripType === "roundtrip" ? ([["Return", returnDate]] as [string, string][]) : []),
+                    ["Passengers", passengers],
+                    ["Class", cabin],
+                  ]}
+                />
+              </div>
             </div>
           </div>
 

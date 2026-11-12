@@ -15,6 +15,13 @@
       "when": 1794399172352,
       "tag": "0001_lock_down_definer_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794515097242,
+      "tag": "0002_admin_moderation_loyalty",
+      "breakpoints": true
     }
   ]
 }

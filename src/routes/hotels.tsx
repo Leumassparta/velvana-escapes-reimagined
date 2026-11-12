@@ -5,8 +5,8 @@ import { AppLink as Link } from "@/components/app-link";
 import { ArrowRight, Calendar, Users, Star } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/home/footer";
-import { VelvanaButton } from "@/components/ui/velvana-button";
 import { Input } from "@/components/ui/input";
+import { ServiceRequestForm } from "@/components/forms/service-request-form";
 
 export const Route = createFileRoute("/hotels")({
   head: () => ({
@@ -53,6 +53,7 @@ const hotels = [
 ];
 
 function HotelsPage() {
+  const [destination, setDestination] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
@@ -100,6 +101,9 @@ function HotelsPage() {
                 <div className="relative mt-2">
                   <Input
                     placeholder="City or hotel name"
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                    maxLength={120}
                     className="h-12"
                   />
                 </div>
@@ -152,10 +156,21 @@ function HotelsPage() {
                 </div>
               </div>
             </div>
-            <div className="mt-6">
-              <VelvanaButton className="w-full" icon>
-                Search Hotels
-              </VelvanaButton>
+            <div className="mt-6 border-t border-velvana-charcoal/5 pt-6">
+              <p className="mb-6 text-sm text-velvana-muted">
+                Share your contact details and we&apos;ll send you hand-picked stays with the best available rates.
+              </p>
+              <ServiceRequestForm
+                service="hotels"
+                submitLabel="Request hotel options"
+                validate={() => (!destination.trim() || !checkIn || !checkOut ? "Please add a destination and your check-in and check-out dates." : null)}
+                fields={[
+                  ["Destination", destination],
+                  ["Check-in", checkIn],
+                  ["Check-out", checkOut],
+                  ["Guests", guests],
+                ]}
+              />
             </div>
           </div>
 

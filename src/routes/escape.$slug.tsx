@@ -85,7 +85,7 @@ function EscapePage() {
               <span>/</span>
               {escape.continent && (
                 <React.Fragment>
-                  <Link href={`/continent/${escape.continent.slug}`} className="hover:text-white">
+                  <Link href={`/destinations?continent=${escape.continent.slug}`} className="hover:text-white">
                     {escape.continent.name}
                   </Link>
                   <span>/</span>
@@ -93,7 +93,7 @@ function EscapePage() {
               )}
               {escape.destination && (
                 <React.Fragment>
-                  <Link href={`/destination/${escape.destination.slug}`} className="hover:text-white">
+                  <Link href={`/destinations/${escape.destination.slug}`} className="hover:text-white">
                     {escape.destination.name}
                   </Link>
                   <span>/</span>

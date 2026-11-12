@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { ServiceRequestForm } from "@/components/forms/service-request-form";
 import { Image } from "@/components/media/image";
-import { AppLink as Link } from "@/components/app-link";
 import { ArrowRight, Shield } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/home/footer";
@@ -43,7 +45,18 @@ const plans = [
   },
 ];
 
+const fieldLabel = "block text-xs uppercase tracking-[0.2em] text-velvana-muted";
+
 function InsurancePage() {
+  const [plan, setPlan] = useState("Premium Cover");
+  const [destination, setDestination] = useState("");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const [travellers, setTravellers] = useState("1");
+  const choosePlan = (title: string) => {
+    setPlan(title);
+    document.getElementById("insurance-request")?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <main id="main-content">
       <Navbar />
@@ -119,8 +132,9 @@ function InsurancePage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/booking"
+                <button
+                  type="button"
+                  onClick={() => choosePlan(plan.title)}
                   className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all ${
                     plan.popular
                       ? "bg-velvana-green text-white hover:bg-velvana-green-dark"
@@ -129,9 +143,73 @@ function InsurancePage() {
                 >
                   Get insured
                   <ArrowRight size={16} />
-                </Link>
+                </button>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="insurance-request" className="scroll-mt-24 bg-white py-24 text-velvana-charcoal sm:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">Get a quote</p>
+            <h2 className="mt-5 text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">Request your cover</h2>
+            <p className="mt-4 text-base text-velvana-muted">Share your trip details and we&apos;ll arrange the right plan for you.</p>
+          </div>
+          <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-velvana-charcoal/5 bg-velvana-ivory/40 p-8 shadow-sm">
+            <div className="mb-6 grid gap-6 md:grid-cols-5">
+              <div>
+                <label htmlFor="ins-plan" className={fieldLabel}>Plan</label>
+                <select
+                  id="ins-plan"
+                  value={plan}
+                  onChange={(e) => setPlan(e.target.value)}
+                  className="mt-2 h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-white px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
+                >
+                  {plans.map((p) => (
+                    <option key={p.title} value={p.title}>{p.title}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="ins-destination" className={fieldLabel}>Destination *</label>
+                <Input id="ins-destination" value={destination} onChange={(e) => setDestination(e.target.value)} maxLength={120} className="mt-2 h-12 bg-white" />
+              </div>
+              <div>
+                <label htmlFor="ins-start" className={fieldLabel}>Start date *</label>
+                <Input id="ins-start" type="date" value={start} onChange={(e) => setStart(e.target.value)} className="mt-2 h-12 bg-white" />
+              </div>
+              <div>
+                <label htmlFor="ins-end" className={fieldLabel}>End date</label>
+                <Input id="ins-end" type="date" value={end} onChange={(e) => setEnd(e.target.value)} className="mt-2 h-12 bg-white" />
+              </div>
+              <div>
+                <label htmlFor="ins-travellers" className={fieldLabel}>Travellers</label>
+                <select
+                  id="ins-travellers"
+                  value={travellers}
+                  onChange={(e) => setTravellers(e.target.value)}
+                  className="mt-2 h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-white px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
+                >
+                  {["1", "2", "3", "4", "5+"].map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <ServiceRequestForm
+              service="insurance"
+              submitLabel="Request insurance quote"
+              validate={() => (!destination.trim() || !start ? "Please add your destination and start date." : null)}
+              fields={[
+                ["Plan", plan],
+                ["Destination", destination],
+                ["Start date", start],
+                ["End date", end],
+                ["Travellers", travellers],
+              ]}
+            />
           </div>
         </div>
       </section>

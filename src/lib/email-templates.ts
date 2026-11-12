@@ -104,3 +104,65 @@ export function newsletterWelcomeHtml(siteUrl: string) {
     </p>
   </div>`);
 }
+
+export const SERVICE_LABELS = {
+  flights: "Flight Booking",
+  hotels: "Hotel Reservation",
+  visa: "Visa Assistance",
+  insurance: "Travel Insurance",
+} as const;
+export type ServiceKind = keyof typeof SERVICE_LABELS;
+
+export function serviceRequestEmailHtml(input: {
+  service: ServiceKind;
+  name: string;
+  email: string;
+  phone?: string | undefined;
+  fields: [string, string][];
+  message?: string | undefined;
+}) {
+  const email = escapeHtml(input.email);
+  return shell(`${HEADER}
+  <div style="background: #ffffff; padding: 30px; border: 1px solid #d9e4df; border-top: none; border-radius: 0 0 12px 12px;">
+    <h2 style="color: #123c2f; margin-top: 0;">New ${SERVICE_LABELS[input.service]} Request</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+      ${row("Name", escapeHtml(input.name))}
+      ${row("Email", `<a href="mailto:${email}" style="color: #123c2f; text-decoration: none;">${email}</a>`, true)}
+      ${row("Phone", escapeHtml(input.phone || "Not given"))}
+      ${input.fields.map(([label, value]) => row(escapeHtml(label), escapeHtml(value || "Not specified"))).join("")}
+    </table>
+    ${input.message ? block("Notes", input.message) : ""}
+    ${footer("Submitted from Velvana Escapes website")}
+  </div>`);
+}
+
+/** Confirmation sent to the person who submitted a form, so they know we received it. */
+export function customerConfirmationHtml(input: {
+  name: string;
+  heading: string;
+  intro: string;
+  summary: [string, string][];
+  siteUrl: string;
+}) {
+  return shell(`${HEADER}
+  <div style="background: #ffffff; padding: 30px; border: 1px solid #d9e4df; border-top: none; border-radius: 0 0 12px 12px;">
+    <h2 style="color: #123c2f; margin-top: 0; font-family: Georgia, serif;">${escapeHtml(input.heading)}</h2>
+    <p style="color: #171a18;">Dear ${escapeHtml(input.name)},</p>
+    <p style="color: #171a18;">${escapeHtml(input.intro)}</p>
+    ${
+      input.summary.length
+        ? `<table style="width: 100%; border-collapse: collapse; margin-top: 10px;">${input.summary
+            .filter(([, value]) => value)
+            .map(([label, value]) => row(escapeHtml(label), escapeHtml(value)))
+            .join("")}</table>`
+        : ""
+    }
+    <p style="color: #171a18; margin-top: 24px;">If you'd like to add anything, simply reply to this email or message us on WhatsApp at +254 792 404 738.</p>
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="${escapeHtml(input.siteUrl)}/escapes" style="display: inline-block; background: #123c2f; color: #ffffff; padding: 14px 28px; border-radius: 50px; text-decoration: none; font-weight: 600;">Explore more escapes</a>
+    </div>
+    <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #f0f0f0; font-size: 12px; color: #6f756f; text-align: center;">
+      Velvana Escapes · Nairobi, Kenya · hello@velvanaescapes.com
+    </p>
+  </div>`);
+}
