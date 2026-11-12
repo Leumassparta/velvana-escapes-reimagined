@@ -30,6 +30,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TravelInsuranceRouteImport } from './routes/travel-insurance'
 import { Route as VisaAssistanceRouteImport } from './routes/visa-assistance'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCorporateRouteImport } from './routes/_authenticated/corporate'
 import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -40,6 +41,8 @@ import { Route as DestinationsIndexRouteImport } from './routes/destinations.ind
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
 import { Route as EscapeSlugRouteImport } from './routes/escape.$slug'
 import { Route as ExperienceSlugRouteImport } from './routes/experience.$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminRequestsRouteImport } from './routes/_authenticated/admin.requests'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 
 const IndexRoute = IndexRouteImport.update({
@@ -146,6 +149,11 @@ const VisaAssistanceRoute = VisaAssistanceRouteImport.update({
   path: '/visa-assistance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCorporateRoute = AuthenticatedCorporateRouteImport.update({
   id: '/corporate',
   path: '/corporate',
@@ -196,6 +204,17 @@ const ExperienceSlugRoute = ExperienceSlugRouteImport.update({
   path: '/experience/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminRequestsRoute =
+  AuthenticatedAdminRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
   id: '/api/public/assistant',
   path: '/api/public/assistant',
@@ -223,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/travel-insurance': typeof TravelInsuranceRoute
   '/visa-assistance': typeof VisaAssistanceRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/corporate': typeof AuthenticatedCorporateRoute
   '/journal': typeof AuthenticatedJournalRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -233,7 +253,9 @@ export interface FileRoutesByFullPath {
   '/experience/$slug': typeof ExperienceSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/admin/requests': typeof AuthenticatedAdminRequestsRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -266,7 +288,9 @@ export interface FileRoutesByTo {
   '/experience/$slug': typeof ExperienceSlugRoute
   '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/admin/requests': typeof AuthenticatedAdminRequestsRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -291,6 +315,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/travel-insurance': typeof TravelInsuranceRoute
   '/visa-assistance': typeof VisaAssistanceRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/corporate': typeof AuthenticatedCorporateRoute
   '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -301,7 +326,9 @@ export interface FileRoutesById {
   '/experience/$slug': typeof ExperienceSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/_authenticated/admin/requests': typeof AuthenticatedAdminRequestsRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -326,6 +353,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/travel-insurance'
     | '/visa-assistance'
+    | '/admin'
     | '/corporate'
     | '/journal'
     | '/blog/$slug'
@@ -336,7 +364,9 @@ export interface FileRouteTypes {
     | '/experience/$slug'
     | '/blog/'
     | '/destinations/'
+    | '/admin/requests'
     | '/api/public/assistant'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -369,7 +399,9 @@ export interface FileRouteTypes {
     | '/experience/$slug'
     | '/blog'
     | '/destinations'
+    | '/admin/requests'
     | '/api/public/assistant'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -393,6 +425,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/travel-insurance'
     | '/visa-assistance'
+    | '/_authenticated/admin'
     | '/_authenticated/corporate'
     | '/_authenticated/journal'
     | '/blog/$slug'
@@ -403,7 +436,9 @@ export interface FileRouteTypes {
     | '/experience/$slug'
     | '/blog/'
     | '/destinations/'
+    | '/_authenticated/admin/requests'
     | '/api/public/assistant'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -588,6 +623,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisaAssistanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/corporate': {
       id: '/_authenticated/corporate'
       path: '/corporate'
@@ -658,6 +700,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperienceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/requests': {
+      id: '/_authenticated/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AuthenticatedAdminRequestsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/api/public/assistant': {
       id: '/api/public/assistant'
       path: '/api/public/assistant'
@@ -668,12 +724,27 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminRequestsRoute: typeof AuthenticatedAdminRequestsRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminRequestsRoute: AuthenticatedAdminRequestsRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedCorporateRoute: typeof AuthenticatedCorporateRoute
   AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedCorporateRoute: AuthenticatedCorporateRoute,
   AuthenticatedJournalRoute: AuthenticatedJournalRoute,
 }

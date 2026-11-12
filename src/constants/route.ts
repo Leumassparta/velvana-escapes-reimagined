@@ -15,7 +15,6 @@ export const ROUTES = {
   VISA: "/visa-assistance",
   INSURANCE: "/travel-insurance",
   LOYALTY: "/loyalty",
-  CORPORATE: "/corporate",
   JOURNAL: "/journal",
   ACCOUNT: "/account",
   REVIEWS: "/reviews",

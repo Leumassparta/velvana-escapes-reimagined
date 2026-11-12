@@ -92,7 +92,7 @@ function SignedInPanel() {
   const links = [
     { href: "/journal", label: "Travel Journal", icon: BookOpen },
     { href: "/loyalty", label: "Loyalty Programme", icon: Crown },
-    ...(isAdmin ? [{ href: "/corporate", label: "Corporate Dashboard", icon: Briefcase }] : []),
+    ...(isAdmin ? [{ href: "/admin", label: "Admin", icon: Briefcase }] : []),
   ];
 
   return (

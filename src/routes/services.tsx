@@ -56,10 +56,10 @@ const services = [
     color: "bg-velvana-gold",
   },
   {
-    title: "Corporate Dashboard",
-    description: "Streamlined travel management for businesses. Track bookings, manage budgets, and access detailed reports in one place.",
+    title: "Corporate Travel",
+    description: "Team retreats, meetings, and corporate experiences, planned end to end by our team. Tell us what your business needs.",
     icon: Building2,
-    href: ROUTES.CORPORATE,
+    href: ROUTES.CONTACT,
     color: "bg-velvana-charcoal",
   },
   {

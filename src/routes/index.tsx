@@ -306,7 +306,7 @@ function Home() {
               { title: "Visa Assistance", href: "/visa-assistance", icon: "📋" },
               { title: "Travel Insurance", href: "/travel-insurance", icon: "🛡" },
               { title: "Loyalty Programme", href: "/loyalty", icon: "👑" },
-              { title: "Corporate Dashboard", href: "/corporate", icon: "💼" },
+              { title: "Traveller Reviews", href: "/reviews", icon: "⭐" },
               { title: "Travel Journal", href: "/journal", icon: "📖" },
               { title: "AI Assistant", href: "#ai-assistant", icon: "🤖" },
             ].map((service) => (

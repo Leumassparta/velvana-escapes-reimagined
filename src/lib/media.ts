@@ -53,3 +53,6 @@ export function resolveMedia(src: string | null | undefined, fallback = "/images
   const key = value.startsWith("/") ? value : `/${value}`;
   return MEDIA[key] ?? MEDIA[decodeURI(key)] ?? value;
 }
+
+/** Site photos an admin can pick for catalogue items (original "/images/..." paths). */
+export const PHOTO_LIBRARY = Object.keys(MEDIA).filter((key) => key.endsWith(".jpg"));
