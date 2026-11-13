@@ -42,8 +42,12 @@ import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slu
 import { Route as EscapeSlugRouteImport } from './routes/escape.$slug'
 import { Route as ExperienceSlugRouteImport } from './routes/experience.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin.bookings'
+import { Route as AuthenticatedAdminNewsletterRouteImport } from './routes/_authenticated/admin.newsletter'
 import { Route as AuthenticatedAdminRequestsRouteImport } from './routes/_authenticated/admin.requests'
+import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
+import { Route as AuthenticatedAdminContentKindRouteImport } from './routes/_authenticated/admin.content.$kind'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -209,10 +213,28 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminBookingsRoute =
+  AuthenticatedAdminBookingsRouteImport.update({
+    id: '/bookings',
+    path: '/bookings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNewsletterRoute =
+  AuthenticatedAdminNewsletterRouteImport.update({
+    id: '/newsletter',
+    path: '/newsletter',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminRequestsRoute =
   AuthenticatedAdminRequestsRouteImport.update({
     id: '/requests',
     path: '/requests',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminReviewsRoute =
+  AuthenticatedAdminReviewsRouteImport.update({
+    id: '/reviews',
+    path: '/reviews',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
@@ -220,6 +242,12 @@ const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
   path: '/api/public/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminContentKindRoute =
+  AuthenticatedAdminContentKindRouteImport.update({
+    id: '/content/$kind',
+    path: '/content/$kind',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -253,9 +281,13 @@ export interface FileRoutesByFullPath {
   '/experience/$slug': typeof ExperienceSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
   '/admin/requests': typeof AuthenticatedAdminRequestsRoute
+  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/content/$kind': typeof AuthenticatedAdminContentKindRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -288,9 +320,13 @@ export interface FileRoutesByTo {
   '/experience/$slug': typeof ExperienceSlugRoute
   '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
   '/admin/requests': typeof AuthenticatedAdminRequestsRoute
+  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/content/$kind': typeof AuthenticatedAdminContentKindRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -326,9 +362,13 @@ export interface FileRoutesById {
   '/experience/$slug': typeof ExperienceSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/_authenticated/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
   '/_authenticated/admin/requests': typeof AuthenticatedAdminRequestsRoute
+  '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/content/$kind': typeof AuthenticatedAdminContentKindRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -364,9 +404,13 @@ export interface FileRouteTypes {
     | '/experience/$slug'
     | '/blog/'
     | '/destinations/'
+    | '/admin/bookings'
+    | '/admin/newsletter'
     | '/admin/requests'
+    | '/admin/reviews'
     | '/api/public/assistant'
     | '/admin/'
+    | '/admin/content/$kind'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -399,9 +443,13 @@ export interface FileRouteTypes {
     | '/experience/$slug'
     | '/blog'
     | '/destinations'
+    | '/admin/bookings'
+    | '/admin/newsletter'
     | '/admin/requests'
+    | '/admin/reviews'
     | '/api/public/assistant'
     | '/admin'
+    | '/admin/content/$kind'
   id:
     | '__root__'
     | '/'
@@ -436,9 +484,13 @@ export interface FileRouteTypes {
     | '/experience/$slug'
     | '/blog/'
     | '/destinations/'
+    | '/_authenticated/admin/bookings'
+    | '/_authenticated/admin/newsletter'
     | '/_authenticated/admin/requests'
+    | '/_authenticated/admin/reviews'
     | '/api/public/assistant'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/content/$kind'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -707,11 +759,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/bookings': {
+      id: '/_authenticated/admin/bookings'
+      path: '/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AuthenticatedAdminBookingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/newsletter': {
+      id: '/_authenticated/admin/newsletter'
+      path: '/newsletter'
+      fullPath: '/admin/newsletter'
+      preLoaderRoute: typeof AuthenticatedAdminNewsletterRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/requests': {
       id: '/_authenticated/admin/requests'
       path: '/requests'
       fullPath: '/admin/requests'
       preLoaderRoute: typeof AuthenticatedAdminRequestsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/reviews': {
+      id: '/_authenticated/admin/reviews'
+      path: '/reviews'
+      fullPath: '/admin/reviews'
+      preLoaderRoute: typeof AuthenticatedAdminReviewsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/api/public/assistant': {
@@ -721,17 +794,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/content/$kind': {
+      id: '/_authenticated/admin/content/$kind'
+      path: '/content/$kind'
+      fullPath: '/admin/content/$kind'
+      preLoaderRoute: typeof AuthenticatedAdminContentKindRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminBookingsRoute: typeof AuthenticatedAdminBookingsRoute
+  AuthenticatedAdminNewsletterRoute: typeof AuthenticatedAdminNewsletterRoute
   AuthenticatedAdminRequestsRoute: typeof AuthenticatedAdminRequestsRoute
+  AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminContentKindRoute: typeof AuthenticatedAdminContentKindRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminBookingsRoute: AuthenticatedAdminBookingsRoute,
+  AuthenticatedAdminNewsletterRoute: AuthenticatedAdminNewsletterRoute,
   AuthenticatedAdminRequestsRoute: AuthenticatedAdminRequestsRoute,
+  AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminContentKindRoute: AuthenticatedAdminContentKindRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =

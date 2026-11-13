@@ -24,12 +24,19 @@ const NAV = [
   { to: "/admin/bookings", label: "Bookings" },
   { to: "/admin/reviews", label: "Reviews" },
   { to: "/admin/newsletter", label: "Newsletter" },
-  { to: "/admin/content/escapes", label: "Escapes" },
-  { to: "/admin/content/experiences", label: "Experiences" },
-  { to: "/admin/content/destinations", label: "Destinations" },
-  { to: "/admin/content/continents", label: "Continents" },
-  { to: "/admin/content/blog", label: "Blog posts" },
 ] as const;
+
+const CONTENT_NAV = [
+  { kind: "escapes", label: "Escapes" },
+  { kind: "experiences", label: "Experiences" },
+  { kind: "destinations", label: "Destinations" },
+  { kind: "continents", label: "Continents" },
+  { kind: "blog", label: "Blog posts" },
+] as const;
+
+const tabClass =
+  "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-velvana-charcoal/70 transition-colors hover:text-velvana-green";
+const activeTab = { className: "bg-velvana-green text-white hover:text-white" };
 
 function AdminLayout() {
   const { isAdmin } = Route.useRouteContext();
@@ -52,8 +59,20 @@ function AdminLayout() {
                   key={item.to}
                   to={item.to}
                   activeOptions={{ exact: "exact" in item }}
-                  className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-velvana-charcoal/70 transition-colors hover:text-velvana-green"
-                  activeProps={{ className: "bg-velvana-green text-white hover:text-white" }}
+                  className={tabClass}
+                  activeProps={activeTab}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <span className="mx-2 w-px shrink-0 bg-velvana-charcoal/10" aria-hidden="true" />
+              {CONTENT_NAV.map((item) => (
+                <Link
+                  key={item.kind}
+                  to="/admin/content/$kind"
+                  params={{ kind: item.kind }}
+                  className={tabClass}
+                  activeProps={activeTab}
                 >
                   {item.label}
                 </Link>

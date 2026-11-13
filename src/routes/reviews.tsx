@@ -3,8 +3,8 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { listReviews } from "@/lib/catalog.functions";
 import { useState } from "react";
-import { AppLink as Link } from "@/components/app-link";
-import { ArrowUpRight, Star, Quote } from "lucide-react";
+import { Star, Quote } from "lucide-react";
+import { ReviewForm } from "@/components/reviews/review-form";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/home/footer";
 
@@ -111,6 +111,10 @@ function ReviewsPage() {
             </div>
           )}
 
+          {!loading && !error && reviews.length === 0 && (
+            <p className="mt-16 text-center text-velvana-muted">No reviews yet — be the first to share your story.</p>
+          )}
+
           {!loading && !error && (
             <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {reviews.map((review) => (
@@ -165,14 +169,8 @@ function ReviewsPage() {
             </div>
           )}
 
-          <div className="mt-16 text-center">
-            <Link
-              href="/booking"
-              className="inline-flex items-center gap-3 rounded-full bg-velvana-green px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark hover:shadow-lg"
-            >
-              Write your own story
-              <ArrowUpRight size={16} />
-            </Link>
+          <div className="mt-16">
+            <ReviewForm />
           </div>
         </div>
       </section>
