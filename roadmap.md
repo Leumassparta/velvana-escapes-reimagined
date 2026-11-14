@@ -6,7 +6,8 @@
 - [x] Sign-in (email/password + Google), password reset / first-login password setup
 - [x] Forms saved to database; emails via Resend when connected
 - [ ] Import existing records and users — waiting on CSV/JSON exports from the user
-- [ ] Connect Resend (inbox + customer emails) — waiting on user
+- [x] Connect Resend
+- [ ] Verify velvanaescapes.com in Resend so emails reach the inbox and customers — waiting on the owner
 - [ ] Make the owner an admin — waiting on the owner's sign-in email (they sign up first)
 
 ## Polish
