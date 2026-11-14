@@ -83,7 +83,7 @@ function ReviewsAdmin() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {r.status !== "approved" && (
-                  <button type="button" disabled={busyId === r.id} onClick={() => void act(r.id, "approved")} className="inline-flex items-center gap-1.5 rounded-full bg-velvana-green px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
+                  <button type="button" disabled={busyId === r.id} onClick={() => void act(r.id, "approved")} className="inline-flex items-center gap-1.5 rounded-full bg-velvana-forest px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
                     <Check size={15} /> Approve
                   </button>
                 )}

@@ -66,7 +66,7 @@ function ResetPasswordPage() {
       <Navbar />
       <section className="flex min-h-[80vh] items-center justify-center bg-velvana-ivory py-24 pt-32">
         <div className="w-full max-w-md px-6">
-          <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8 shadow-sm">
             <h1 className="text-center text-3xl font-medium tracking-tight text-velvana-charcoal">Set a new password</h1>
             {!ready ? (
               <p className="mt-4 text-center text-sm text-velvana-muted">
@@ -100,7 +100,7 @@ function ResetPasswordPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="h-12 w-full rounded-full bg-velvana-green text-sm font-medium text-white transition-all hover:bg-velvana-green-dark disabled:opacity-60"
+                  className="h-12 w-full rounded-full bg-velvana-forest text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark disabled:opacity-60"
                 >
                   {saving ? "Saving..." : "Save password"}
                 </button>

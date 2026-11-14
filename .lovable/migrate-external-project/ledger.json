@@ -41,7 +41,7 @@
       "source": "src/app/api/*",
       "outcome": "migrate",
       "status": "implemented",
-      "next_action": "RLS own-row policies; corporate dashboard admin-only. Signed-in verification pending a real session"
+      "next_action": "Corporate dashboard folded into the admin area; loyalty trigger verified in a rolled-back SQL test; admin pages untested until an admin account exists"
     },
     {
       "capability": "email: Resend contact/booking/newsletter emails",
@@ -53,9 +53,9 @@
     {
       "capability": "payments: Stripe Checkout deposit session",
       "source": "src/lib/stripe.ts, /api/stripe/create-checkout",
-      "outcome": "preserve",
-      "status": "implemented",
-      "next_action": "createCheckoutSession server function; not wired to any page (same as source); needs STRIPE_SECRET_KEY"
+      "outcome": "removed",
+      "status": "verified",
+      "next_action": "Stripe removed at the user's request (no page used it)"
     },
     {
       "capability": "exchange rates: exchangerate-api.com with fallback",
@@ -97,7 +97,7 @@
       "source": "-",
       "outcome": "pending",
       "status": "partial",
-      "next_action": "Build OK, typecheck clean, tests pass, public pages + contact/newsletter verified; signed-in flows unverified"
+      "next_action": "Public pages, destination redirects, 4 service request forms, review sign-in prompt and dark/light mode checked in a browser; admin pages pending an admin account"
     }
   ]
 }

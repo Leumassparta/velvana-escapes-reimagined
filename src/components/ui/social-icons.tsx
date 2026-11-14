@@ -55,6 +55,12 @@ export function SocialIcon({ name, url, size = 20 }: { name: string; url: string
         <path d="m10 15 5-3-5-3z" />
       </svg>
     ),
+    whatsapp: (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+      </svg>
+    ),
     linkedin: (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -69,7 +75,7 @@ export function SocialIcon({ name, url, size = 20 }: { name: string; url: string
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 hover:bg-velvana-green hover:scale-110"
+      className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 hover:bg-velvana-forest hover:scale-110"
       aria-label={name}
     >
       {icons[name.toLowerCase()]}

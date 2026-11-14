@@ -120,7 +120,7 @@ function BookingPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0008.jpg"
@@ -130,7 +130,7 @@ function BookingPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">

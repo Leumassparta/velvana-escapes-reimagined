@@ -44,7 +44,7 @@ export function ReviewForm() {
       <div className="text-center">
         <AppLink
           href="/account?redirect=/reviews"
-          className="inline-flex items-center gap-3 rounded-full bg-velvana-green px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark hover:shadow-lg"
+          className="inline-flex items-center gap-3 rounded-full bg-velvana-forest px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark hover:shadow-lg"
         >
           Sign in to write your own story
         </AppLink>
@@ -54,7 +54,7 @@ export function ReviewForm() {
 
   if (sent) {
     return (
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-3 rounded-2xl bg-white p-8 text-center" role="status">
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-3 rounded-2xl bg-card p-8 text-center" role="status">
         <CheckCircle2 size={36} className="text-velvana-green" />
         <p className="text-xl font-medium">Thank you for sharing your story!</p>
         <p className="text-sm text-velvana-muted">Your review will appear here once our team has approved it.</p>
@@ -88,7 +88,7 @@ export function ReviewForm() {
   };
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-2xl rounded-2xl border border-velvana-charcoal/5 bg-white p-8 text-left shadow-sm">
+    <form onSubmit={submit} className="mx-auto max-w-2xl rounded-2xl border border-velvana-charcoal/5 bg-card p-8 text-left shadow-sm">
       <h2 className="text-2xl font-medium tracking-tight">Write your own story</h2>
       <p className="mt-2 text-sm text-velvana-muted">Reviews appear on the site once our team has approved them.</p>
       <div className="mt-6 grid gap-5">
@@ -135,7 +135,7 @@ export function ReviewForm() {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-full bg-velvana-green px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark disabled:opacity-50"
+          className="rounded-full bg-velvana-forest px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark disabled:opacity-50"
         >
           {busy ? "Sending..." : "Submit review"}
         </button>

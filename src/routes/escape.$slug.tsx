@@ -61,7 +61,7 @@ function EscapePage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[70vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[70vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src={escape.image}
@@ -71,7 +71,7 @@ function EscapePage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/80 via-velvana-charcoal/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-velvana-ink/80 via-velvana-ink/40 to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl items-end px-6 pb-24 lg:px-8 lg:pb-32">
           <div className="max-w-3xl">
             <Link
@@ -156,7 +156,7 @@ function EscapePage() {
                   {escape.days.map((day) => (
                     <article
                       key={day.id}
-                      className="group relative flex gap-8 rounded-2xl border border-velvana-charcoal/5 bg-white p-6 transition-all duration-300 hover:shadow-xl"
+                      className="group relative flex gap-8 rounded-2xl border border-velvana-charcoal/5 bg-card p-6 transition-all duration-300 hover:shadow-xl"
                     >
                       <div className="flex-shrink-0 flex flex-col items-center justify-center w-16 h-16 rounded-full bg-velvana-green/10 text-velvana-green font-medium text-3xl">
                         {day.dayNumber}
@@ -226,7 +226,7 @@ function EscapePage() {
               {escape.inclusions.length > 0 || escape.exclusions.length > 0 && (
                 <div className="mt-16 grid gap-8 md:grid-cols-2">
                   {escape.inclusions.length > 0 && (
-                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8">
+                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8">
                       <h3 className="flex items-center gap-3 text-xl font-medium">
                         <Shield className="h-7 w-7 text-velvana-green" />
                         What&apos;s Included
@@ -246,7 +246,7 @@ function EscapePage() {
                     </div>
                   )}
                   {escape.exclusions.length > 0 && (
-                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8">
+                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8">
                       <h3 className="flex items-center gap-3 text-xl font-medium">
                         <svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="#c9a45c" strokeWidth="2" className="shrink-0">
                           <circle cx="12" cy="12" r="10" />
@@ -279,7 +279,7 @@ function EscapePage() {
                   <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">Highlights</h2>
                   <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {escape.highlights.map((highlight) => (
-                      <div key={highlight} className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                      <div key={highlight} className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                         <div className="flex items-center gap-3">
                           <div className="h-10 w-10 shrink-0 flex items-center justify-center rounded-full bg-velvana-gold/10 text-velvana-gold">
                             <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -316,7 +316,7 @@ function EscapePage() {
 
                   <div className="grid gap-8 md:grid-cols-3">
                     {escape.reviews.map((review) => (
-                      <div key={review.id} className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                      <div key={review.id} className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                         <div className="flex items-center gap-1">
                           {Array.from({ length: review.rating }).map((_, i) => (
                             <svg key={i} width={16} height={16} viewBox="0 0 24 24" fill="#c9a45c" className="shrink-0">
@@ -353,7 +353,7 @@ function EscapePage() {
 
           <aside className="lg:col-span-1">
             <div className="sticky top-24 space-y-8">
-              <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+              <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">From</p>
@@ -374,7 +374,7 @@ function EscapePage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+              <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                 <h3 className="text-lg font-medium mb-4">At a Glance</h3>
                 <dl className="space-y-4 text-sm">
                   <div className="flex items-center gap-3">
@@ -433,7 +433,7 @@ function EscapePage() {
                 </dl>
               </div>
 
-              <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+              <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                 <h3 className="text-lg font-medium mb-4">What&apos;s Included</h3>
                 <ul className="space-y-3">
                   {escape.inclusions.slice(0, 5).map((item) => (
@@ -459,7 +459,7 @@ function EscapePage() {
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+              <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                 <h3 className="text-lg font-medium mb-4">Secure Your Spot</h3>
                 <p className="text-sm text-velvana-muted mb-4">
                   Flexible payment options available. 25% deposit to secure your dates.

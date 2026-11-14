@@ -85,7 +85,7 @@ function GalleryPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">

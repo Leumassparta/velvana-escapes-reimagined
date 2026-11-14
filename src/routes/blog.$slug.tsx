@@ -52,11 +52,11 @@ function BlogPostPage() {
   return (
     <main id="main-content">
       <Navbar />
-      <section className="relative min-h-[50vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[50vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image src={post.image} alt={post.title} fill priority className="object-cover" />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[50vh] max-w-4xl items-end px-6 pb-16 lg:px-8">
           <div>
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">

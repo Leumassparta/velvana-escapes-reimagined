@@ -67,7 +67,7 @@ function ContactPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0005.jpg"
@@ -77,7 +77,7 @@ function ContactPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -173,7 +173,7 @@ function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8">
               <h3 className="text-xl font-medium">Send us a message</h3>
               <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">

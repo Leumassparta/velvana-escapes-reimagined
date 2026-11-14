@@ -44,7 +44,7 @@ function NewsletterAdmin() {
         description={`${active.length} active subscriber${active.length === 1 ? "" : "s"}. Download the list to send campaigns from your newsletter tool.`}
         action={
           active.length > 0 && (
-            <button type="button" onClick={download} className="inline-flex items-center gap-2 rounded-full bg-velvana-green px-5 py-2.5 text-sm font-medium text-white">
+            <button type="button" onClick={download} className="inline-flex items-center gap-2 rounded-full bg-velvana-forest px-5 py-2.5 text-sm font-medium text-white">
               <Download size={16} /> Download CSV
             </button>
           )

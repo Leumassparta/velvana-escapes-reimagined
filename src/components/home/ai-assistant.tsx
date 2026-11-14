@@ -78,9 +78,9 @@ export function AIAssistant() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="flex h-[500px] w-[380px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+              className="flex h-[500px] w-[380px] flex-col overflow-hidden rounded-2xl bg-card shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-velvana-charcoal/5 bg-velvana-green px-6 py-4">
+              <div className="flex items-center justify-between border-b border-velvana-charcoal/5 bg-velvana-forest px-6 py-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
                     <Bot size={18} className="text-white" />
@@ -112,7 +112,7 @@ export function AIAssistant() {
                       <div
                         className={`inline-block max-w-[85%] rounded-2xl px-4 py-3 text-left text-sm ${
                           msg.role === "user"
-                            ? "whitespace-pre-wrap bg-velvana-green text-white"
+                            ? "whitespace-pre-wrap bg-velvana-forest text-white"
                             : "bg-velvana-ivory text-velvana-charcoal"
                         }`}
                       >
@@ -196,7 +196,7 @@ export function AIAssistant() {
                       type="button"
                       onClick={() => void stop()}
                       aria-label="Stop answer"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-green text-white transition-colors hover:bg-velvana-green-dark"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-forest text-white transition-colors hover:bg-velvana-forest-dark"
                     >
                       <Square size={14} />
                     </button>
@@ -204,7 +204,7 @@ export function AIAssistant() {
                     <button
                       type="submit"
                       aria-label="Send message"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-green text-white transition-colors hover:bg-velvana-green-dark"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-velvana-forest text-white transition-colors hover:bg-velvana-forest-dark"
                     >
                       <Send size={16} />
                     </button>
@@ -218,7 +218,7 @@ export function AIAssistant() {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-velvana-green text-white shadow-2xl transition-all hover:scale-110 hover:bg-velvana-green-dark hover:shadow-velvana-green/30 ${
+        className={`fixed bottom-6 right-6 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-velvana-forest text-white shadow-2xl transition-all hover:scale-110 hover:bg-velvana-forest-dark hover:shadow-velvana-green/30 ${
           isOpen ? "translate-y-0 opacity-100" : "translate-y-0 opacity-100"
         }`}
         aria-label="Open AI Assistant"

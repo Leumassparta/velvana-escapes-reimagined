@@ -56,7 +56,7 @@ const posts = [
     href: "#",
   },
   {
-    title: "A photographer&apos;s guide to Lamu",
+    title: "A photographer’s guide to Lamu",
     date: "Apr 2026",
     category: "Travel Stories",
     image: "/images/IMG-20260810-WA0010.jpg",
@@ -98,7 +98,7 @@ function BlogPage() {
             {posts.map((post) => (
               <article
                 key={post.title}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image

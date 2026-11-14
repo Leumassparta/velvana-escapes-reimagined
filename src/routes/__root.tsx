@@ -31,7 +31,7 @@ function NotFoundComponent() {
       </p>
       <AppLink
         href="/"
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-velvana-green px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-velvana-green-dark"
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-velvana-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-velvana-forest-dark"
       >
         Return home
       </AppLink>
@@ -61,7 +61,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             void router.invalidate();
             reset();
           }}
-          className="rounded-full bg-velvana-green px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-velvana-green-dark"
+          className="rounded-full bg-velvana-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-velvana-forest-dark"
         >
           Try again
         </button>

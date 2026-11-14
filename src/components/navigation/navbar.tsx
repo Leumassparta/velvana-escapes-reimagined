@@ -81,8 +81,8 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-velvana-green/10 bg-white/95 backdrop-blur-xl"
-          : "bg-velvana-charcoal/40 backdrop-blur-md"
+          ? "border-b border-velvana-green/10 bg-background/95 backdrop-blur-xl"
+          : "bg-velvana-ink/40 backdrop-blur-md"
       }`}
     >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
@@ -129,7 +129,7 @@ export function Navbar() {
                       className={`absolute -bottom-1 left-0 h-0.5 rounded-full transition-all duration-300 ${
                         isActive ? "w-full" : "w-0 group-hover:w-full"
                       } ${
-                        scrolled ? "bg-velvana-green" : "bg-velvana-gold"
+                        scrolled ? "bg-velvana-forest" : "bg-velvana-gold"
                       }`}
                     />
                   )}
@@ -139,7 +139,7 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
-            <ThemeToggle />
+            <ThemeToggle light={!scrolled} />
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -161,7 +161,7 @@ export function Navbar() {
 
             <Link
               href="/booking"
-              className="whitespace-nowrap rounded-full bg-velvana-green px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-green-dark hover:shadow-lg"
+              className="whitespace-nowrap rounded-full bg-velvana-forest px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-forest-dark hover:shadow-lg"
             >
               {t("nav.booking")}
             </Link>
@@ -169,7 +169,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle />
+          <ThemeToggle light={!scrolled} />
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -199,7 +199,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-b border-white/10 bg-velvana-charcoal/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-b border-white/10 bg-velvana-ink/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col px-6 py-6">
               {[
@@ -242,7 +242,7 @@ export function Navbar() {
               <Link
                 href="/booking"
                 onClick={() => setMobileOpen(false)}
-                className="mt-5 rounded-full bg-white px-5 py-3.5 text-center text-sm font-medium text-velvana-green"
+                className="mt-5 rounded-full bg-card px-5 py-3.5 text-center text-sm font-medium text-velvana-green"
               >
                 {t("nav.booking")}
               </Link>
@@ -266,7 +266,7 @@ export function Navbar() {
               className="mx-auto mt-24 max-w-2xl px-6"
               ref={searchRef}
             >
-              <div className="overflow-hidden rounded-2xl bg-white shadow-2xl">
+              <div className="overflow-hidden rounded-2xl bg-card shadow-2xl">
                 <div className="flex items-center gap-4 border-b border-velvana-charcoal/5 px-6 py-4">
                   <Search size={20} className="text-velvana-muted" />
                   <input

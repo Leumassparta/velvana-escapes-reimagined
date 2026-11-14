@@ -51,7 +51,7 @@ function ExperiencesPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0004.jpg"
@@ -61,7 +61,7 @@ function ExperiencesPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -94,7 +94,7 @@ function ExperiencesPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("experiences.search")}
-                className="h-11 w-full rounded-full border border-velvana-charcoal/10 bg-white px-5 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20 sm:w-72"
+                className="h-11 w-full rounded-full border border-velvana-charcoal/10 bg-card px-5 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20 sm:w-72"
               />
             </div>
           </div>
@@ -104,7 +104,7 @@ function ExperiencesPage() {
               onClick={() => setActiveCategory("all")}
               className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
                 activeCategory === "all"
-                  ? "bg-velvana-green text-white shadow-lg"
+                  ? "bg-velvana-forest text-white shadow-lg"
                   : "border border-velvana-charcoal/10 text-velvana-charcoal/70 hover:border-velvana-charcoal/20"
               }`}
             >
@@ -116,7 +116,7 @@ function ExperiencesPage() {
                 onClick={() => setActiveCategory(cat.name)}
                 className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
                   activeCategory === cat.name
-                    ? "bg-velvana-green text-white shadow-lg"
+                    ? "bg-velvana-forest text-white shadow-lg"
                     : "border border-velvana-charcoal/10 text-velvana-charcoal/70 hover:border-velvana-charcoal/20"
                 }`}
               >
@@ -150,7 +150,7 @@ function ExperiencesPage() {
                     <Link
                       key={experience.id}
                       href={`/experience/${experience.slug}`}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
                     >
                       <div className="relative aspect-[4/3] overflow-hidden">
                         <Image
@@ -182,7 +182,7 @@ function ExperiencesPage() {
                               From <PriceDisplay amount={experience.priceFrom} currency={experience.priceCurrency as CurrencyCode} />
                             </span>
                           )}
-                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-green group-hover:text-white">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-forest group-hover:text-white">
                             <ArrowRight size={14} />
                           </span>
                         </div>

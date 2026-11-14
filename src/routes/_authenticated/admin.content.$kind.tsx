@@ -78,7 +78,7 @@ function ContentPage() {
             type="button"
             disabled={needsContinent}
             onClick={() => setEditing("new")}
-            className="inline-flex items-center gap-2 rounded-full bg-velvana-green px-5 py-2.5 text-sm font-medium text-white disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-full bg-velvana-forest px-5 py-2.5 text-sm font-medium text-white disabled:opacity-40"
           >
             <Plus size={16} /> New {kind.singular}
           </button>

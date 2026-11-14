@@ -19,7 +19,7 @@ export function StaticDestinationView({ slug }: { slug: string }) {
           <div>
             <h1 className="text-4xl font-medium tracking-tight text-velvana-charcoal">Destination not found</h1>
             <p className="mt-4 text-velvana-muted">We couldn&apos;t find that destination.</p>
-            <Link href="/escapes" className="mt-6 inline-flex items-center gap-2 rounded-full bg-velvana-green px-6 py-3 text-sm font-medium text-white">
+            <Link href="/escapes" className="mt-6 inline-flex items-center gap-2 rounded-full bg-velvana-forest px-6 py-3 text-sm font-medium text-white">
               <ArrowLeft size={16} /> Browse escapes
             </Link>
           </div>
@@ -37,7 +37,7 @@ export function StaticDestinationView({ slug }: { slug: string }) {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[80vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[80vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src={destination.image}
@@ -47,7 +47,7 @@ export function StaticDestinationView({ slug }: { slug: string }) {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/50" />
+        <div className="absolute inset-0 bg-velvana-ink/50" />
         <div className="relative z-10 mx-auto flex min-h-[80vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <Link
@@ -69,7 +69,7 @@ export function StaticDestinationView({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
@@ -103,7 +103,7 @@ export function StaticDestinationView({ slug }: { slug: string }) {
               <div className="mt-8">
                 <Link
                   href="/booking"
-                  className="inline-flex items-center gap-3 rounded-full bg-velvana-green px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark hover:shadow-lg"
+                  className="inline-flex items-center gap-3 rounded-full bg-velvana-forest px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark hover:shadow-lg"
                 >
                   Plan your escape
                   <ArrowRight size={16} />
@@ -125,7 +125,7 @@ export function StaticDestinationView({ slug }: { slug: string }) {
                 <Link
                   key={d.name}
                   href={`/destinations/${d.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-lg"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-lg"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image

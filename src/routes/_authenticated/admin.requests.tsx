@@ -164,7 +164,7 @@ function RequestCard({ request: r }: { request: Request }) {
       <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <label htmlFor={`notes-${r.id}`} className={fieldLabel}>Team notes (private)</label>
-          <Textarea id={`notes-${r.id}`} value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="mt-2 bg-white" />
+          <Textarea id={`notes-${r.id}`} value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="mt-2 bg-card" />
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -181,7 +181,7 @@ function RequestCard({ request: r }: { request: Request }) {
             <button
               type="button"
               onClick={() => setConfirming((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-full bg-velvana-green px-5 py-2 text-sm font-medium text-white"
+              className="inline-flex items-center gap-2 rounded-full bg-velvana-forest px-5 py-2 text-sm font-medium text-white"
             >
               <CalendarCheck size={16} /> Confirm booking
             </button>
@@ -257,22 +257,22 @@ function ConfirmBookingForm({ request: r, onDone }: { request: Request; onDone: 
     <form onSubmit={submit} className="mt-5 grid gap-4 rounded-xl border border-velvana-green/20 bg-velvana-green/5 p-4 md:grid-cols-5 md:items-end">
       <div className="md:col-span-2">
         <label htmlFor={`title-${r.id}`} className={fieldLabel}>What was booked</label>
-        <Input id={`title-${r.id}`} value={title} onChange={(e) => setTitle(e.target.value)} className="mt-2 h-10 bg-white" />
+        <Input id={`title-${r.id}`} value={title} onChange={(e) => setTitle(e.target.value)} className="mt-2 h-10 bg-card" />
       </div>
       <div>
         <label htmlFor={`amount-${r.id}`} className={fieldLabel}>Total (USD)</label>
-        <Input id={`amount-${r.id}`} type="number" min="0" step="1" value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-2 h-10 bg-white" />
+        <Input id={`amount-${r.id}`} type="number" min="0" step="1" value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-2 h-10 bg-card" />
       </div>
       <div>
         <label htmlFor={`date-${r.id}`} className={fieldLabel}>Travel date</label>
-        <Input id={`date-${r.id}`} type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-2 h-10 bg-white" />
+        <Input id={`date-${r.id}`} type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-2 h-10 bg-card" />
       </div>
       <div className="flex gap-2">
         <div className="w-20">
           <label htmlFor={`trav-${r.id}`} className={fieldLabel}>Guests</label>
-          <Input id={`trav-${r.id}`} type="number" min="1" value={travelers} onChange={(e) => setTravelers(e.target.value)} className="mt-2 h-10 bg-white" />
+          <Input id={`trav-${r.id}`} type="number" min="1" value={travelers} onChange={(e) => setTravelers(e.target.value)} className="mt-2 h-10 bg-card" />
         </div>
-        <button type="submit" disabled={busy} className="mt-auto h-10 flex-1 rounded-full bg-velvana-green px-4 text-sm font-medium text-white disabled:opacity-50">
+        <button type="submit" disabled={busy} className="mt-auto h-10 flex-1 rounded-full bg-velvana-forest px-4 text-sm font-medium text-white disabled:opacity-50">
           {busy ? "Saving..." : "Confirm"}
         </button>
       </div>

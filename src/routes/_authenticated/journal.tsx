@@ -173,7 +173,7 @@ function JournalPage() {
           </div>
 
           {showForm && (
-            <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-velvana-charcoal/5 bg-white p-8">
+            <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-velvana-charcoal/5 bg-card p-8">
               <h3 className="text-xl font-medium">{editingEntry ? "Edit Entry" : "New Journal Entry"}</h3>
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                 <div>
@@ -246,7 +246,7 @@ function JournalPage() {
             {entries.map((entry) => (
               <article
                 key={entry.id}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -255,7 +255,7 @@ function JournalPage() {
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-velvana-ink/60 to-transparent" />
                   <div className="absolute top-4 right-4 flex gap-2">
                     <button
                       onClick={() => startEdit(entry)}

@@ -61,7 +61,7 @@ function InsurancePage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0005.jpg"
@@ -71,7 +71,7 @@ function InsurancePage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -111,7 +111,7 @@ function InsurancePage() {
                   plan.popular
                     ? "border-velvana-gold shadow-xl"
                     : "border-velvana-charcoal/5"
-                } bg-white p-8`}
+                } bg-card p-8`}
               >
                 {plan.popular && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-velvana-gold px-4 py-1 text-xs font-medium text-white">
@@ -137,7 +137,7 @@ function InsurancePage() {
                   onClick={() => choosePlan(plan.title)}
                   className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all ${
                     plan.popular
-                      ? "bg-velvana-green text-white hover:bg-velvana-green-dark"
+                      ? "bg-velvana-forest text-white hover:bg-velvana-forest-dark"
                       : "border border-velvana-charcoal/20 text-velvana-charcoal hover:border-velvana-charcoal"
                   }`}
                 >
@@ -150,7 +150,7 @@ function InsurancePage() {
         </div>
       </section>
 
-      <section id="insurance-request" className="scroll-mt-24 bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section id="insurance-request" className="scroll-mt-24 bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">Get a quote</p>
@@ -165,7 +165,7 @@ function InsurancePage() {
                   id="ins-plan"
                   value={plan}
                   onChange={(e) => setPlan(e.target.value)}
-                  className="mt-2 h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-white px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
+                  className="mt-2 h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-card px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
                 >
                   {plans.map((p) => (
                     <option key={p.title} value={p.title}>{p.title}</option>
@@ -174,15 +174,15 @@ function InsurancePage() {
               </div>
               <div>
                 <label htmlFor="ins-destination" className={fieldLabel}>Destination *</label>
-                <Input id="ins-destination" value={destination} onChange={(e) => setDestination(e.target.value)} maxLength={120} className="mt-2 h-12 bg-white" />
+                <Input id="ins-destination" value={destination} onChange={(e) => setDestination(e.target.value)} maxLength={120} className="mt-2 h-12 bg-card" />
               </div>
               <div>
                 <label htmlFor="ins-start" className={fieldLabel}>Start date *</label>
-                <Input id="ins-start" type="date" value={start} onChange={(e) => setStart(e.target.value)} className="mt-2 h-12 bg-white" />
+                <Input id="ins-start" type="date" value={start} onChange={(e) => setStart(e.target.value)} className="mt-2 h-12 bg-card" />
               </div>
               <div>
                 <label htmlFor="ins-end" className={fieldLabel}>End date</label>
-                <Input id="ins-end" type="date" value={end} onChange={(e) => setEnd(e.target.value)} className="mt-2 h-12 bg-white" />
+                <Input id="ins-end" type="date" value={end} onChange={(e) => setEnd(e.target.value)} className="mt-2 h-12 bg-card" />
               </div>
               <div>
                 <label htmlFor="ins-travellers" className={fieldLabel}>Travellers</label>
@@ -190,7 +190,7 @@ function InsurancePage() {
                   id="ins-travellers"
                   value={travellers}
                   onChange={(e) => setTravellers(e.target.value)}
-                  className="mt-2 h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-white px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
+                  className="mt-2 h-12 w-full rounded-lg border border-velvana-charcoal/10 bg-card px-4 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
                 >
                   {["1", "2", "3", "4", "5+"].map((n) => (
                     <option key={n} value={n}>{n}</option>

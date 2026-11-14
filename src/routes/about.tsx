@@ -25,7 +25,7 @@ function AboutPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0002.jpg"
@@ -35,7 +35,7 @@ function AboutPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -65,7 +65,7 @@ function AboutPage() {
       </section>
 
       {/* Our Story */}
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">
@@ -134,7 +134,7 @@ function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">
@@ -172,7 +172,7 @@ function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-velvana-green py-24 text-white sm:py-32">
+      <section className="bg-velvana-forest py-24 text-white sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">
@@ -184,7 +184,7 @@ function AboutPage() {
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-white/90"
+                className="inline-flex items-center gap-3 rounded-full bg-card px-8 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-card/90"
               >
                 Start planning
                 <ArrowRight size={16} />

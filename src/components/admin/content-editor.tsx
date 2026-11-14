@@ -46,7 +46,7 @@ function PhotoPicker({ value, onChange, id }: { value: string; onChange: (v: str
           <img src={resolveMedia(value)} alt="" className="h-16 w-24 shrink-0 rounded-lg object-cover" />
         )}
         <div className="flex-1">
-          <Input id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder="Choose a site photo or paste an image link (https://...)" className="h-10 bg-white" />
+          <Input id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder="Choose a site photo or paste an image link (https://...)" className="h-10 bg-card" />
           <button type="button" onClick={() => setOpen((v) => !v)} className="mt-2 text-xs font-medium text-velvana-green underline underline-offset-2">
             {open ? "Hide site photos" : "Choose from site photos"}
           </button>
@@ -114,7 +114,7 @@ function Field({
           value={String(value ?? "")}
           onChange={(e) => set(field.name, e.target.value)}
           rows={field.type === "longtext" ? 10 : field.type === "textarea" ? 3 : 4}
-          className="mt-2 bg-white"
+          className="mt-2 bg-card"
           placeholder={field.type === "lines" ? "One per line" : field.type === "gallery" ? "One photo path or link per line" : undefined}
         />
       );
@@ -144,7 +144,7 @@ function Field({
                   id={`${id}-${p.key}`}
                   value={String(values[`${field.name}.${p.key}`] ?? "")}
                   onChange={(e) => set(`${field.name}.${p.key}`, e.target.value)}
-                  className="mt-1 h-10 bg-white"
+                  className="mt-1 h-10 bg-card"
                 />
               </div>
             ))}
@@ -161,7 +161,7 @@ function Field({
             value={String(value ?? "")}
             onChange={(e) => set(field.name, e.target.value)}
             list={field.suggestions ? `${id}-list` : undefined}
-            className="mt-2 h-10 bg-white"
+            className="mt-2 h-10 bg-card"
           />
           {field.suggestions && (
             <datalist id={`${id}-list`}>
@@ -274,9 +274,9 @@ export function ContentEditor({
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex justify-end bg-velvana-charcoal/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`${id ? "Edit" : "New"} ${kind.singular}`}>
+    <div className="fixed inset-0 z-[70] flex justify-end bg-velvana-ink/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`${id ? "Edit" : "New"} ${kind.singular}`}>
       <form onSubmit={save} className="flex h-full w-full max-w-3xl flex-col bg-velvana-ivory shadow-2xl">
-        <div className="flex items-center justify-between border-b border-velvana-charcoal/5 bg-white px-6 py-4">
+        <div className="flex items-center justify-between border-b border-velvana-charcoal/5 bg-card px-6 py-4">
           <h2 className="text-2xl font-medium text-velvana-charcoal">
             {id ? `Edit ${kind.singular}` : `New ${kind.singular}`}
           </h2>
@@ -305,7 +305,7 @@ export function ContentEditor({
                   const setDay = (patch: Partial<DayDraft>) =>
                     setDays((all) => all.map((d, j) => (j === i ? { ...d, ...patch } : d)));
                   return (
-                    <div key={i} className="rounded-xl border border-velvana-charcoal/5 bg-white p-4">
+                    <div key={i} className="rounded-xl border border-velvana-charcoal/5 bg-card p-4">
                       <div className="mb-3 flex items-center justify-between">
                         <p className="text-sm font-medium text-velvana-gold">Day {i + 1}</p>
                         <button type="button" onClick={() => setDays((all) => all.filter((_, j) => j !== i))} aria-label={`Remove day ${i + 1}`} className="text-velvana-muted hover:text-destructive">
@@ -326,11 +326,11 @@ export function ContentEditor({
             </div>
           )}
         </div>
-        <div className="flex justify-end gap-3 border-t border-velvana-charcoal/5 bg-white px-6 py-4">
+        <div className="flex justify-end gap-3 border-t border-velvana-charcoal/5 bg-card px-6 py-4">
           <button type="button" onClick={onClose} className="rounded-full border border-velvana-charcoal/15 px-6 py-2.5 text-sm font-medium text-velvana-charcoal">
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="rounded-full bg-velvana-green px-6 py-2.5 text-sm font-medium text-white disabled:opacity-50">
+          <button type="submit" disabled={saving} className="rounded-full bg-velvana-forest px-6 py-2.5 text-sm font-medium text-white disabled:opacity-50">
             {saving ? "Saving..." : "Save"}
           </button>
         </div>

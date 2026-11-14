@@ -96,7 +96,7 @@ function SignedInPanel() {
   ];
 
   return (
-    <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8 shadow-sm">
+    <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8 shadow-sm">
       <div className="text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-velvana-green/10">
           <User size={28} className="text-velvana-green" />
@@ -204,7 +204,7 @@ function AuthForm({ redirect }: { redirect?: string | undefined }) {
         : "Enter your email and we'll send you a link to set a new password.";
 
   return (
-    <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8 shadow-sm">
+    <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8 shadow-sm">
       <div className="text-center">
         <h1 className="text-3xl font-medium tracking-tight text-velvana-charcoal">{title}</h1>
         <p className="mt-2 text-sm text-velvana-muted">{subtitle}</p>
@@ -313,7 +313,7 @@ function AuthForm({ redirect }: { redirect?: string | undefined }) {
         <button
           type="submit"
           disabled={submitting}
-          className="h-12 w-full rounded-full bg-velvana-green text-sm font-medium text-white transition-all hover:bg-velvana-green-dark hover:shadow-lg disabled:opacity-60"
+          className="h-12 w-full rounded-full bg-velvana-forest text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark hover:shadow-lg disabled:opacity-60"
         >
           {submitting
             ? "Please wait..."

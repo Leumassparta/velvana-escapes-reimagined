@@ -120,11 +120,11 @@ function ReviewsPage() {
               {reviews.map((review) => (
                 <div
                   key={review.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <div
-                      className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/60 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-velvana-ink/60 to-transparent"
                     />
                     <div className="absolute top-4 right-4 flex gap-1">
                       {Array.from({ length: review.rating }).map((_, i) => (
@@ -162,7 +162,7 @@ function ReviewsPage() {
               <button
                 onClick={loadMore}
                 disabled={loading}
-                className="inline-flex items-center gap-3 rounded-full bg-velvana-green px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark hover:shadow-lg"
+                className="inline-flex items-center gap-3 rounded-full bg-velvana-forest px-8 py-4 text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark hover:shadow-lg"
               >
                 Load more reviews
               </button>

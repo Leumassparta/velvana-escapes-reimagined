@@ -7,14 +7,18 @@
 - [x] Forms saved to database; emails via Resend when connected
 - [ ] Import existing records and users — waiting on CSV/JSON exports from the user
 - [ ] Connect Resend (inbox + customer emails) — waiting on user
+- [ ] Make the owner an admin — waiting on the owner's sign-in email (they sign up first)
+
+## Polish
+- [x] Dark/light mode: readable buttons, cards, photo shading and top menu in both themes
 
 ## Approved improvements
-- [ ] Merge duplicate destination pages (/destinations/$slug + /destination/$slug)
-- [ ] Combine continents into destinations
-- [ ] Remove unused Stripe code
-- [ ] Admin area: manage escapes, experiences, blog posts; view messages, bookings, newsletter; replaces corporate dashboard
-- [ ] Real AI assistant (Lovable AI) that knows the escapes
-- [ ] Customer confirmation emails (booking + contact)
-- [ ] Request forms on Flights, Hotels, Visa, Travel Insurance pages
-- [ ] Review approval before publishing
-- [ ] Automatic loyalty points when a booking is confirmed
+- [x] Merge duplicate destination pages (/destinations/$slug + /destination/$slug)
+- [x] Combine continents into destinations
+- [x] Remove unused Stripe code
+- [x] Admin area: manage escapes, experiences, blog posts; view messages, bookings, newsletter; replaces corporate dashboard
+- [x] Real AI assistant (Lovable AI) that knows the escapes
+- [x] Customer confirmation emails (booking + contact)
+- [x] Request forms on Flights, Hotels, Visa, Travel Insurance pages
+- [x] Review approval before publishing
+- [x] Automatic loyalty points when a booking is confirmed

@@ -36,7 +36,7 @@ const CONTENT_NAV = [
 
 const tabClass =
   "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-velvana-charcoal/70 transition-colors hover:text-velvana-green";
-const activeTab = { className: "bg-velvana-green text-white hover:text-white" };
+const activeTab = { className: "bg-velvana-forest text-white hover:text-white" };
 
 function AdminLayout() {
   const { isAdmin } = Route.useRouteContext();
@@ -44,7 +44,7 @@ function AdminLayout() {
   return (
     <main id="main-content" className="min-h-screen">
       <Navbar />
-      <section className="bg-velvana-charcoal pb-10 pt-32 text-white">
+      <section className="bg-velvana-ink pb-10 pt-32 text-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">Velvana team</p>
           <h1 className="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">Admin</h1>
@@ -91,7 +91,7 @@ function AdminLayout() {
             <p className="mt-2 text-sm text-velvana-muted">
               This area is for the Velvana team. If you should have access, ask an existing admin to add you.
             </p>
-            <Link to="/account" className="mt-6 inline-flex rounded-full bg-velvana-green px-6 py-3 text-sm font-medium text-white">
+            <Link to="/account" className="mt-6 inline-flex rounded-full bg-velvana-forest px-6 py-3 text-sm font-medium text-white">
               Back to my account
             </Link>
           </div>

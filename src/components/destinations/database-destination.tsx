@@ -15,7 +15,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src={destination.image}
@@ -25,7 +25,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <Link
@@ -182,7 +182,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/80 via-velvana-charcoal/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-velvana-ink/80 via-velvana-ink/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                         <p className="text-[10px] uppercase tracking-[0.35em] text-velvana-gold">
                           {escape.duration} · <PriceDisplay amount={escape.priceFrom} currency={escape.priceCurrency as CurrencyCode} />
@@ -230,7 +230,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
                     <Link
                       key={experience.id}
                       href={`/experience/${experience.slug}`}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
                     >
                       <div className="relative aspect-[4/3] overflow-hidden">
                         <Image
@@ -261,7 +261,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
                               From <PriceDisplay amount={experience.priceFrom} currency={experience.priceCurrency as CurrencyCode} />
                             </span>
                           )}
-                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-green group-hover:text-white">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-forest group-hover:text-white">
                             <ArrowRight size={14} />
                           </span>
                         </div>
@@ -294,7 +294,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
 
                 <div className="grid gap-8 md:grid-cols-3">
                   {destination.reviews.map((review) => (
-                    <div key={review.id} className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                    <div key={review.id} className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                       <div className="flex items-center gap-1">
                         {Array.from({ length: review.rating }).map((_, i) => (
                           <svg key={i} width={16} height={16} viewBox="0 0 24 24" fill="#c9a45c" className="shrink-0">
@@ -351,7 +351,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
                     <Link
                       key={post.id}
                       href={`/blog/${post.slug}`}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
                     >
                       <div className="relative aspect-[16/10] overflow-hidden">
                         <Image
@@ -388,7 +388,7 @@ export function DatabaseDestinationView({ destination }: { destination: Database
 
           <aside className="lg:col-span-1">
             <div className="sticky top-24 space-y-8">
-              <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+              <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                 <h3 className="text-lg font-medium mb-4">Quick Facts</h3>
                 <dl className="space-y-4 text-sm">
                   <div>
@@ -414,14 +414,14 @@ export function DatabaseDestinationView({ destination }: { destination: Database
                 </dl>
               </div>
 
-              <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+              <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                 <h3 className="text-lg font-medium mb-4">Escape to {destination.name}</h3>
                 <p className="text-sm text-velvana-muted mb-4">
                   Browse our curated escapes and experiences in this destination.
                 </p>
                 <Link
                   href={`/escapes?destination=${destination.slug}`}
-                  className="inline-flex items-center gap-2 w-full rounded-full bg-velvana-green px-6 py-3 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark"
+                  className="inline-flex items-center gap-2 w-full rounded-full bg-velvana-forest px-6 py-3 text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark"
                 >
                   Browse Escapes
                   <ArrowRight size={16} />

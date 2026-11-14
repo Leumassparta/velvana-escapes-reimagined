@@ -64,7 +64,7 @@ function EscapesPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0000.jpg"
@@ -74,7 +74,7 @@ function EscapesPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -107,12 +107,12 @@ function EscapesPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("escapes.search")}
-                className="h-11 w-full rounded-full border border-velvana-charcoal/10 bg-white px-5 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20 sm:w-72"
+                className="h-11 w-full rounded-full border border-velvana-charcoal/10 bg-card px-5 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20 sm:w-72"
               />
               <select
                 value={activeContinent}
                 onChange={(e) => { setActiveContinent(e.target.value); setActiveDestination("all"); }}
-                className="h-11 rounded-full border border-velvana-charcoal/10 bg-white px-4 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
+                className="h-11 rounded-full border border-velvana-charcoal/10 bg-card px-4 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
               >
                 <option value="all">All Continents</option>
                 {continents.map((c) => (
@@ -124,7 +124,7 @@ function EscapesPage() {
               <select
                 value={activeDestination}
                 onChange={(e) => setActiveDestination(e.target.value)}
-                className="h-11 rounded-full border border-velvana-charcoal/10 bg-white px-4 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
+                className="h-11 rounded-full border border-velvana-charcoal/10 bg-card px-4 text-sm outline-none transition-colors focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20"
               >
                 <option value="all">All Destinations</option>
                 {destinations.map((d) => (
@@ -171,7 +171,7 @@ function EscapesPage() {
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/80 via-velvana-charcoal/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-velvana-ink/80 via-velvana-ink/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                         <p className="text-[10px] uppercase tracking-[0.35em] text-velvana-gold">
                           {escape.duration} · <PriceDisplay amount={escape.priceFrom} currency={escape.priceCurrency as CurrencyCode} />
@@ -191,7 +191,7 @@ function EscapesPage() {
                           <span className="text-xs font-medium uppercase tracking-[0.2em] text-velvana-gold">
                             {escape.accommodationStandard}
                           </span>
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-all duration-300 group-hover:bg-white group-hover:text-black">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-all duration-300 group-hover:bg-card group-hover:text-velvana-charcoal">
                             <ArrowRight size={17} />
                           </span>
                         </div>

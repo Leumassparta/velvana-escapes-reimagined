@@ -137,7 +137,7 @@ function LoyaltyPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0008.jpg"
@@ -147,7 +147,7 @@ function LoyaltyPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -207,7 +207,7 @@ function LoyaltyPage() {
           </div>
 
           <div className="mt-16 grid gap-8 md:grid-cols-3">
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8 text-center">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-velvana-green/10">
                 <Plane size={28} className="text-velvana-green" />
               </div>
@@ -216,7 +216,7 @@ function LoyaltyPage() {
                 Book any escape, experience, flight, or hotel through Velvana.
               </p>
             </div>
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8 text-center">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-velvana-gold/10">
                 <Star size={28} className="text-velvana-gold" />
               </div>
@@ -225,7 +225,7 @@ function LoyaltyPage() {
                 Earn 1 point per dollar spent. Bonus points for referrals and reviews.
               </p>
             </div>
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8 text-center">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-velvana-green/10">
                 <Gift size={28} className="text-velvana-green" />
               </div>
@@ -238,7 +238,7 @@ function LoyaltyPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">
@@ -253,7 +253,7 @@ function LoyaltyPage() {
             {tiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-2xl border-2 ${tier.color} bg-white p-6 ${tier.popular ? "shadow-xl" : ""} ${tier.name === (loyalty?.tier || "Explorer") ? "ring-2 ring-velvana-gold" : ""}`}
+                className={`rounded-2xl border-2 ${tier.color} bg-card p-6 ${tier.popular ? "shadow-xl" : ""} ${tier.name === (loyalty?.tier || "Explorer") ? "ring-2 ring-velvana-gold" : ""}`}
               >
                 {tier.popular && (
                   <span className="inline-block rounded-full bg-velvana-gold px-3 py-1 text-xs font-medium text-white">
@@ -279,7 +279,7 @@ function LoyaltyPage() {
         </div>
       </section>
 
-      <section className="bg-velvana-green py-24 text-white sm:py-32">
+      <section className="bg-velvana-forest py-24 text-white sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">
@@ -291,7 +291,7 @@ function LoyaltyPage() {
             <div className="mt-10">
               <Link
                 href="/account"
-                className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-white/90"
+                className="inline-flex items-center gap-3 rounded-full bg-card px-8 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-card/90"
               >
                 Join the club
                 <ArrowRight size={16} />

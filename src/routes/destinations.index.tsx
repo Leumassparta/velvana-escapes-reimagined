@@ -42,14 +42,14 @@ function DestinationsPage() {
   const chip = (active: boolean) =>
     `rounded-full px-5 py-2 text-sm font-medium transition-all ${
       active
-        ? "bg-velvana-green text-white"
-        : "border border-velvana-charcoal/10 bg-white text-velvana-charcoal/70 hover:border-velvana-green hover:text-velvana-green"
+        ? "bg-velvana-forest text-white"
+        : "border border-velvana-charcoal/10 bg-card text-velvana-charcoal/70 hover:border-velvana-green hover:text-velvana-green"
     }`;
   return (
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0000.jpg"
@@ -59,7 +59,7 @@ function DestinationsPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -112,7 +112,7 @@ function DestinationsPage() {
                   <Link
                     key={destination.id}
                     href={`/destinations/${destination.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <Image
@@ -151,7 +151,7 @@ function DestinationsPage() {
                         ))}
                       </div>
                       <div className="mt-4 flex justify-end">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-green group-hover:text-white">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-forest group-hover:text-white">
                           <ArrowRight size={16} />
                         </span>
                       </div>
@@ -168,7 +168,7 @@ function DestinationsPage() {
                 <Link
                   key={destination.name}
                   href={`/destinations/${destination.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -210,7 +210,7 @@ function DestinationsPage() {
                         <p className="text-sm font-medium text-velvana-green">{destination.duration}</p>
                         <p className="text-xs text-velvana-muted">{destination.price}</p>
                       </div>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-green group-hover:text-white">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-velvana-green/5 text-velvana-green transition-all group-hover:bg-velvana-forest group-hover:text-white">
                         <ArrowRight size={16} />
                       </span>
                     </div>

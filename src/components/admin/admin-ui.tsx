@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export const fieldLabel = "block text-xs uppercase tracking-[0.2em] text-velvana-muted";
 export const selectClass =
-  "h-10 w-full rounded-lg border border-velvana-charcoal/10 bg-white px-3 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20";
+  "h-10 w-full rounded-lg border border-velvana-charcoal/10 bg-card px-3 text-sm outline-none focus:border-velvana-green focus:ring-2 focus:ring-velvana-green/20";
 
 export function formatDate(value: string | null | undefined, withTime = false) {
   if (!value) return "—";
@@ -20,9 +20,9 @@ const TONES: Record<string, string> = {
   new: "bg-velvana-gold/15 text-velvana-charcoal",
   pending: "bg-velvana-gold/15 text-velvana-charcoal",
   in_progress: "bg-velvana-green/10 text-velvana-green",
-  confirmed: "bg-velvana-green text-white",
-  approved: "bg-velvana-green text-white",
-  completed: "bg-velvana-charcoal text-white",
+  confirmed: "bg-velvana-forest text-white",
+  approved: "bg-velvana-forest text-white",
+  completed: "bg-velvana-ink text-white",
   closed: "bg-velvana-charcoal/10 text-velvana-muted",
   cancelled: "bg-destructive/10 text-destructive",
   rejected: "bg-destructive/10 text-destructive",
@@ -37,12 +37,12 @@ export function StatusBadge({ status }: { status: string }) {
 }
 
 export function AdminCard({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-velvana-charcoal/5 bg-white p-6 shadow-sm ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border border-velvana-charcoal/5 bg-card p-6 shadow-sm ${className}`}>{children}</div>;
 }
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-velvana-charcoal/15 bg-white/60 p-10 text-center text-sm text-velvana-muted">
+    <div className="rounded-2xl border border-dashed border-velvana-charcoal/15 bg-card/60 p-10 text-center text-sm text-velvana-muted">
       {children}
     </div>
   );
@@ -78,8 +78,8 @@ export function FilterChips<T extends string>({
           onClick={() => onChange(o.value)}
           className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
             value === o.value
-              ? "bg-velvana-green text-white"
-              : "border border-velvana-charcoal/10 bg-white text-velvana-charcoal/70 hover:border-velvana-green hover:text-velvana-green"
+              ? "bg-velvana-forest text-white"
+              : "border border-velvana-charcoal/10 bg-card text-velvana-charcoal/70 hover:border-velvana-green hover:text-velvana-green"
           }`}
         >
           {o.label}

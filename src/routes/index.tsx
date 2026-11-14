@@ -29,7 +29,7 @@ function Home() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative flex min-h-screen items-center overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative flex min-h-screen items-center overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0000.jpg"
@@ -39,8 +39,8 @@ function Home() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-velvana-charcoal via-velvana-charcoal/40 to-transparent" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-velvana-ink via-velvana-ink/40 to-transparent" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-32 lg:px-8">
           <div className="max-w-4xl">
@@ -59,7 +59,7 @@ function Home() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/escapes"
-                className="group inline-flex items-center gap-3 rounded-full bg-velvana-gold px-7 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-velvana-gold-light"
+                className="group inline-flex items-center gap-3 rounded-full bg-velvana-gold px-7 py-4 text-sm font-medium text-velvana-forest transition-all duration-300 hover:bg-velvana-gold-light"
               >
                 {t("hero.exploreEscapes")}
                 <ArrowRight
@@ -105,7 +105,7 @@ function Home() {
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-3 rounded-full bg-velvana-green px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-green-dark"
+                className="inline-flex items-center gap-3 rounded-full bg-velvana-forest px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-forest-dark"
               >
                 {t("home.companyIntro.ourStory")}
                 <ArrowRight size={16} />
@@ -122,7 +122,7 @@ function Home() {
       </section>
 
       {/* Featured Destinations */}
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -162,7 +162,7 @@ function Home() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/80 via-velvana-charcoal/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-velvana-ink/80 via-velvana-ink/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                   <p className="text-[10px] uppercase tracking-[0.35em] text-velvana-gold">
                     {dest.region}
@@ -181,7 +181,7 @@ function Home() {
       </section>
 
       {/* Values */}
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">
             {t("home.values.title")}
@@ -269,7 +269,7 @@ function Home() {
             ].map((value) => (
               <div
                 key={value.title}
-                className="rounded-2xl border border-velvana-charcoal/5 bg-white p-8"
+                className="rounded-2xl border border-velvana-charcoal/5 bg-card p-8"
               >
                 <div className="flex items-center gap-4">
                   <span className="text-3xl">{value.icon}</span>
@@ -285,7 +285,7 @@ function Home() {
       </section>
 
       {/* Services */}
-      <section className="bg-white py-24 text-velvana-charcoal sm:py-32">
+      <section className="bg-card py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-velvana-muted">
@@ -329,7 +329,7 @@ function Home() {
       </section>
 
       {/* NATURE IMMERSIONS, LOCAL EXPERIENCES, HANDPICKED DESTINATIONS, MADE WITH Purpose */}
-      <section className="bg-velvana-charcoal py-24 text-white sm:py-32">
+      <section className="bg-velvana-ink py-24 text-white sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-white/10 p-8 text-center">
@@ -373,7 +373,7 @@ function Home() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-velvana-green py-24 text-white sm:py-32">
+      <section className="relative overflow-hidden bg-velvana-forest py-24 text-white sm:py-32">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-20"
           style={{ backgroundImage: `url(${resolveMedia("/images/IMG-20260810-WA0008.jpg")})` }}
@@ -389,7 +389,7 @@ function Home() {
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-white/90"
+                className="inline-flex items-center gap-3 rounded-full bg-card px-8 py-4 text-sm font-medium text-velvana-green transition-all duration-300 hover:bg-card/90"
               >
                 Start planning
                 <ArrowRight size={16} />

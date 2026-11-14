@@ -62,7 +62,7 @@ function ExperiencePage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src={experience.image}
@@ -72,7 +72,7 @@ function ExperiencePage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <Link
@@ -136,7 +136,7 @@ function ExperiencePage() {
               {experience.inclusions.length > 0 || experience.exclusions.length > 0 && (
                 <div className="mt-12 grid gap-8 md:grid-cols-2">
                   {experience.inclusions.length > 0 && (
-                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                       <h3 className="flex items-center gap-2 text-lg font-medium">
                         <Shield className="h-6 w-6 text-velvana-green" />
                         What&apos;s Included
@@ -154,7 +154,7 @@ function ExperiencePage() {
                     </div>
                   )}
                   {experience.exclusions.length > 0 && (
-                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                    <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                       <h3 className="flex items-center gap-2 text-lg font-medium">
                         <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#c9a45c" strokeWidth="2" className="shrink-0">
                           <circle cx="12" cy="12" r="10" />
@@ -208,7 +208,7 @@ function ExperiencePage() {
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                           />
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-velvana-charcoal/80 via-velvana-charcoal/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-velvana-ink/80 via-velvana-ink/20 to-transparent" />
                         <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                           <p className="text-[10px] uppercase tracking-[0.35em] text-velvana-gold">
                             {escape.duration} · <PriceDisplay amount={escape.priceFrom} currency={escape.priceCurrency as CurrencyCode} />
@@ -248,7 +248,7 @@ function ExperiencePage() {
 
                   <div className="grid gap-8 md:grid-cols-3">
                     {experience.reviews.map((review) => (
-                      <div key={review.id} className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                      <div key={review.id} className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                         <div className="flex items-center gap-1">
                           {Array.from({ length: review.rating }).map((_, i) => (
                             <svg key={i} width={16} height={16} viewBox="0 0 24 24" fill="#c9a45c" className="shrink-0">
@@ -284,7 +284,7 @@ function ExperiencePage() {
 
             <aside className="lg:col-span-1">
               <div className="sticky top-24 space-y-8">
-                <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                   <h3 className="text-lg font-medium mb-4">At a Glance</h3>
                   <dl className="space-y-4 text-sm">
                     <div className="flex items-center gap-3">
@@ -363,14 +363,14 @@ function ExperiencePage() {
                   </dl>
                 </div>
 
-                <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6">
+                <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6">
                   <h3 className="text-lg font-medium mb-4">Book This Experience</h3>
                   <p className="text-sm text-velvana-muted mb-4">
                     Add this experience to a Velvana Escape or book as a standalone activity.
                   </p>
                   <Link
                     href={`/booking?experience=${experience.slug}`}
-                    className="inline-flex items-center gap-2 w-full rounded-full bg-velvana-green px-6 py-3 text-sm font-medium text-white transition-all hover:bg-velvana-green-dark"
+                    className="inline-flex items-center gap-2 w-full rounded-full bg-velvana-forest px-6 py-3 text-sm font-medium text-white transition-all hover:bg-velvana-forest-dark"
                   >
                     Enquire Now
                     <ArrowRight size={16} />

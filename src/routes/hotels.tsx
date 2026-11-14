@@ -62,7 +62,7 @@ function HotelsPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0002.jpg"
@@ -72,7 +72,7 @@ function HotelsPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -92,7 +92,7 @@ function HotelsPage() {
 
       <section className="bg-velvana-ivory py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-velvana-charcoal/5 bg-white p-8 shadow-sm">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-velvana-charcoal/5 bg-card p-8 shadow-sm">
             <div className="grid gap-6 md:grid-cols-4">
               <div>
                 <label className="block text-xs uppercase tracking-[0.2em] text-velvana-muted">
@@ -186,7 +186,7 @@ function HotelsPage() {
               {hotels.map((hotel) => (
                 <div
                   key={hotel.name}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image

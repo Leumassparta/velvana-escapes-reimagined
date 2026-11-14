@@ -25,7 +25,7 @@ const services = [
     description: "Seamless flight bookings to any destination in the world. Compare prices, choose your preferred airlines, and let us handle the rest.",
     icon: Plane,
     href: ROUTES.FLIGHTS,
-    color: "bg-velvana-green",
+    color: "bg-velvana-forest",
   },
   {
     title: "Hotel Booking",
@@ -39,14 +39,14 @@ const services = [
     description: "Navigating visa requirements can be stressful. Our team guides you through the entire process with clear, step-by-step support.",
     icon: FileText,
     href: ROUTES.VISA,
-    color: "bg-velvana-charcoal",
+    color: "bg-velvana-ink",
   },
   {
     title: "Travel Insurance",
-    description: "Comprehensive travel insurance for peace of mind. Medical cover, trip cancellation, lost luggage — we&apos;ve got you protected.",
+    description: "Comprehensive travel insurance for peace of mind. Medical cover, trip cancellation, lost luggage — we’ve got you protected.",
     icon: Shield,
     href: ROUTES.INSURANCE,
-    color: "bg-velvana-green-dark",
+    color: "bg-velvana-forest-dark",
   },
   {
     title: "Loyalty Programme",
@@ -60,21 +60,21 @@ const services = [
     description: "Team retreats, meetings, and corporate experiences, planned end to end by our team. Tell us what your business needs.",
     icon: Building2,
     href: ROUTES.CONTACT,
-    color: "bg-velvana-charcoal",
+    color: "bg-velvana-ink",
   },
   {
     title: "Travel Journal",
     description: "Document your journeys with our built-in travel journal. Upload photos, write stories, and create a digital scrapbook of your adventures.",
     icon: BookOpen,
     href: ROUTES.JOURNAL,
-    color: "bg-velvana-green",
+    color: "bg-velvana-forest",
   },
   {
     title: "AI Travel Assistant",
     description: "Meet Velvana AI — your personal travel concierge. Get instant recommendations, itineraries, and answers to all your travel questions.",
     icon: Bot,
     href: "#ai-assistant",
-    color: "bg-velvana-green-dark",
+    color: "bg-velvana-forest-dark",
   },
 ];
 
@@ -83,7 +83,7 @@ function ServicesPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0000.jpg"
@@ -93,7 +93,7 @@ function ServicesPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -119,7 +119,7 @@ function ServicesPage() {
               <Link
                 key={service.title}
                 href={service.href}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-white transition-all duration-300 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-velvana-charcoal/5 bg-card transition-all duration-300 hover:shadow-xl"
               >
                 <div className={`flex h-48 items-center justify-center ${service.color}`}>
                   <service.icon size={48} className="text-white" />

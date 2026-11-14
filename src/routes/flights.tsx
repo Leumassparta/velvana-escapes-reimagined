@@ -33,7 +33,7 @@ function FlightsPage() {
     <main id="main-content">
       <Navbar />
 
-      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-charcoal text-white">
+      <section className="relative min-h-[60vh] overflow-hidden bg-velvana-ink text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/IMG-20260810-WA0000.jpg"
@@ -43,7 +43,7 @@ function FlightsPage() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-charcoal/60" />
+        <div className="absolute inset-0 bg-velvana-ink/60" />
         <div className="relative z-10 mx-auto flex min-h-[60vh] max-w-7xl items-end px-6 pb-20 lg:px-8 lg:pb-24">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.4em] text-velvana-gold">
@@ -63,14 +63,14 @@ function FlightsPage() {
 
       <section className="bg-velvana-ivory py-24 text-velvana-charcoal sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-velvana-charcoal/5 bg-white p-8 shadow-sm">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-velvana-charcoal/5 bg-card p-8 shadow-sm">
             <div className="flex flex-wrap gap-4">
               <button
                 type="button"
                 onClick={() => setTripType("roundtrip")}
                 className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
                   tripType === "roundtrip"
-                    ? "bg-velvana-green text-white"
+                    ? "bg-velvana-forest text-white"
                     : "border border-velvana-charcoal/10 text-velvana-charcoal/70"
                 }`}
               >
@@ -81,7 +81,7 @@ function FlightsPage() {
                 onClick={() => setTripType("oneway")}
                 className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
                   tripType === "oneway"
-                    ? "bg-velvana-green text-white"
+                    ? "bg-velvana-forest text-white"
                     : "border border-velvana-charcoal/10 text-velvana-charcoal/70"
                 }`}
               >
@@ -210,15 +210,15 @@ function FlightsPage() {
           </div>
 
           <div className="mt-16 grid gap-8 md:grid-cols-3">
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6 text-center">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6 text-center">
               <p className="text-3xl font-medium text-velvana-green">500+</p>
               <p className="mt-2 text-sm text-velvana-muted">Airlines partnered</p>
             </div>
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6 text-center">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6 text-center">
               <p className="text-3xl font-medium text-velvana-green">24/7</p>
               <p className="mt-2 text-sm text-velvana-muted">Booking support</p>
             </div>
-            <div className="rounded-2xl border border-velvana-charcoal/5 bg-white p-6 text-center">
+            <div className="rounded-2xl border border-velvana-charcoal/5 bg-card p-6 text-center">
               <p className="text-3xl font-medium text-velvana-green">Best Price</p>
               <p className="mt-2 text-sm text-velvana-muted">Guaranteed or we match it</p>
             </div>

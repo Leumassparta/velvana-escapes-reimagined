@@ -28,7 +28,7 @@ export function NewsletterSection() {
   };
 
   return (
-    <section className="bg-velvana-green py-24 text-white sm:py-32">
+    <section className="bg-velvana-forest py-24 text-white sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">
@@ -52,7 +52,7 @@ export function NewsletterSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="h-14 rounded-full bg-white px-8 text-sm font-medium text-velvana-green transition-all hover:bg-white/90 disabled:opacity-60"
+              className="h-14 rounded-full bg-card px-8 text-sm font-medium text-velvana-green transition-all hover:bg-card/90 disabled:opacity-60"
             >
               {isSubmitting ? "Subscribing..." : "Subscribe"}
             </button>

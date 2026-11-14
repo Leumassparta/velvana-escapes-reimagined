@@ -16,7 +16,7 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-velvana-charcoal px-6 py-16 text-white sm:py-20 lg:px-8">
+    <footer className="bg-velvana-ink px-6 py-16 text-white sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Brand */}
