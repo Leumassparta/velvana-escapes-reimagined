@@ -6,8 +6,9 @@
 - [x] Sign-in (email/password + Google), password reset / first-login password setup
 - [x] Forms saved to database; emails via Resend when connected
 - [x] Start fresh without importing legacy records or accounts — owner's choice
-- [x] Connect Resend
-- [ ] Verify velvanaescapes.com in Resend so emails reach the inbox and customers — domain added; waiting on the owner to add the DNS records
+- [x] Connect Resend and confirm delivery to Resend's simulated inbox
+- [ ] Verify the sending domain in Resend — velvanaescapes.com has no public DNS; waiting for the owner to register it or choose a domain they own
+- [ ] Confirm the sender and team inbox, then test live delivery from the site's forms once the sending domain is verified
 - [ ] Make the owner an admin — email provided; waiting for the owner to create and verify their account
 
 ## Polish
