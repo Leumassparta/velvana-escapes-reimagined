@@ -5,10 +5,10 @@
 - [x] Recreate database schema with access rules in Lovable Cloud
 - [x] Sign-in (email/password + Google), password reset / first-login password setup
 - [x] Forms saved to database; emails via Resend when connected
-- [ ] Import existing records and users — waiting on CSV/JSON exports from the user
+- [x] Start fresh without importing legacy records or accounts — owner's choice
 - [x] Connect Resend
-- [ ] Verify velvanaescapes.com in Resend so emails reach the inbox and customers — waiting on the owner
-- [ ] Make the owner an admin — waiting on the owner's sign-in email (they sign up first)
+- [ ] Verify velvanaescapes.com in Resend so emails reach the inbox and customers — domain added; waiting on the owner to add the DNS records
+- [ ] Make the owner an admin — email provided; waiting for the owner to create and verify their account
 
 ## Polish
 - [x] Dark/light mode: readable buttons, cards, photo shading and top menu in both themes

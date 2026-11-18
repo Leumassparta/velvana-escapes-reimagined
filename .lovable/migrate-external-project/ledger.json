@@ -25,16 +25,16 @@
     {
       "capability": "records: catalog (continents, destinations, experiences, escapes, days, blog), bookings, reviews, journal, loyalty, newsletter",
       "source": "Postgres via Prisma (DATABASE_URL)",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Request per-table CSV/JSON exports from the Postgres database behind DATABASE_URL"
+      "outcome": "start fresh",
+      "status": "accepted",
+      "next_action": "None; the owner chose not to import legacy records"
     },
     {
       "capability": "auth identities: NextAuth credentials + Google",
       "source": "src/lib/auth.ts, User table",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Email/password + Google live. Request User export (id, email, name, role); import with legacy_id mapping; first login uses 'Forgot password / first visit' email link"
+      "outcome": "start fresh",
+      "status": "accepted",
+      "next_action": "Use email/password or Google for new accounts; the owner chose not to import legacy accounts"
     },
     {
       "capability": "authorization: own journal entries, own loyalty, reviews require sign-in, corporate dashboard",
@@ -48,7 +48,7 @@
       "source": "src/lib/email.ts",
       "outcome": "preserve",
       "status": "implemented",
-      "next_action": "Saves every submission; email sends once Resend connector is linked (RESEND_API_KEY) and CONTACT_INBOX_EMAIL/CONTACT_FROM_EMAIL set"
+      "next_action": "Submissions are saved first. Resend is linked and the sending domain is added; verify its DNS records, configure the sender and inbox, then test email delivery"
     },
     {
       "capability": "payments: Stripe Checkout deposit session",
@@ -83,7 +83,7 @@
       "source": ".env.example",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "RESEND (connector), STRIPE_SECRET_KEY, optional EXCHANGE_RATE_API_KEY"
+      "next_action": "Resend is linked; configure CONTACT_INBOX_EMAIL and CONTACT_FROM_EMAIL for live email. EXCHANGE_RATE_API_KEY is optional"
     },
     {
       "capability": "cutover: domain velvanaescapes.com, Stripe success/cancel URLs",
