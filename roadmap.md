@@ -7,12 +7,13 @@
 - [x] Forms saved to database; emails via Resend when connected
 - [x] Start fresh without importing legacy records or accounts — owner's choice
 - [x] Connect Resend and confirm delivery to Resend's simulated inbox
-- [ ] Verify the sending domain in Resend — velvanaescapes.com has no public DNS; waiting for the owner to register it or choose a domain they own
-- [ ] Confirm the sender and team inbox, then test live delivery from the site's forms once the sending domain is verified
+- [ ] Verify the sending domain in Resend — deferred by owner until another time
+- [ ] Confirm the sender and team inbox, then test live delivery from the site's forms — deferred with domain verification
 - [ ] Make the owner an admin — email provided; waiting for the owner to create and verify their account
 
 ## Polish
 - [x] Dark/light mode: readable buttons, cards, photo shading and top menu in both themes
+- [x] Audit 20 public pages and mobile layouts; identify empty catalogs, mobile footer overflow, and compare three leading safari sites
 
 ## Approved improvements
 - [x] Merge duplicate destination pages (/destinations/$slug + /destination/$slug)
