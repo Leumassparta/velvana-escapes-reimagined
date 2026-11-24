@@ -30,12 +30,12 @@ export function Footer() {
               beyond the ordinary.
             </p>
 
-            <p className="mt-8 text-xs uppercase tracking-[0.3em] text-white/30">
+            <p className="mt-8 break-words text-xs uppercase tracking-[0.3em] text-white/30">
               {t("footer.tagline")}
             </p>
 
             <div className="mt-8">
-              <SocialIcons size={22} />
+              <SocialIcons size={22} className="flex-wrap" />
             </div>
           </div>
 

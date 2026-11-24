@@ -25,7 +25,7 @@ function Home() {
   const { t } = useLanguage();
 
   return (
-    <main>
+    <main id="main-content">
       <Navbar />
 
       {/* Hero */}

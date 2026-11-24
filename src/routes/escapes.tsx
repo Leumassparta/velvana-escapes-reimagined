@@ -152,8 +152,18 @@ function EscapesPage() {
           ) : (
             <div>
               {filtered.length === 0 ? (
-                <div className="text-center py-16">
+                <div className="py-16 text-center">
                   <p className="text-base text-velvana-muted">{t("escapes.noResults")}</p>
+                  <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-velvana-muted">
+                    Tell us where you dream of going and we will shape a journey around you.
+                  </p>
+                  <Link
+                    href="/booking"
+                    className="mt-8 inline-flex items-center gap-3 rounded-full bg-velvana-forest px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:bg-velvana-forest-dark"
+                  >
+                    Plan a tailored trip
+                    <ArrowRight size={16} />
+                  </Link>
                 </div>
               ) : (
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
