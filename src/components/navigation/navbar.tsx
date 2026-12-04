@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { AppLink as Link } from "@/components/app-link";
@@ -67,7 +66,7 @@ export function Navbar() {
     ? searchItems.filter(
         (item) =>
           item.title.toLowerCase().includes(query.toLowerCase()) ||
-          item.category.toLowerCase().includes(query.toLowerCase())
+          item.category.toLowerCase().includes(query.toLowerCase()),
       )
     : searchItems;
 
@@ -86,12 +85,8 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-        <Link
-          href="/"
-          onClick={() => setMobileOpen(false)}
-          className="flex items-center"
-        >
-          <VelvanaLogo light={!scrolled} />
+        <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center">
+          <VelvanaLogo light={!scrolled} size={48} />
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">
@@ -128,9 +123,7 @@ export function Navbar() {
                     <span
                       className={`absolute -bottom-1 left-0 h-0.5 rounded-full transition-all duration-300 ${
                         isActive ? "w-full" : "w-0 group-hover:w-full"
-                      } ${
-                        scrolled ? "bg-velvana-forest" : "bg-velvana-gold"
-                      }`}
+                      } ${scrolled ? "bg-velvana-forest" : "bg-velvana-gold"}`}
                     />
                   )}
                 </Link>
@@ -304,9 +297,7 @@ export function Navbar() {
                             <p className="text-sm font-medium text-velvana-charcoal">
                               {item.title}
                             </p>
-                            <p className="text-xs text-velvana-muted">
-                              {item.category}
-                            </p>
+                            <p className="text-xs text-velvana-muted">{item.category}</p>
                           </div>
                           <span className="text-xs text-velvana-muted">→</span>
                         </button>

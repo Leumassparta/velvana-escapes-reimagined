@@ -12,14 +12,21 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Velvana Escapes \u2014 Escape. Explore. Experience." },
-      { name: "description", content: "Curating premium travel experiences around the world: safaris, coastal escapes, highlands and cultural journeys." },
+      {
+        name: "description",
+        content:
+          "Curating premium travel experiences around the world: safaris, coastal escapes, highlands and cultural journeys.",
+      },
       { property: "og:title", content: "Velvana Escapes \u2014 Escape. Explore. Experience." },
-      { property: "og:description", content: "Curating premium travel experiences around the world: safaris, coastal escapes, highlands and cultural journeys." },
+      {
+        property: "og:description",
+        content:
+          "Curating premium travel experiences around the world: safaris, coastal escapes, highlands and cultural journeys.",
+      },
     ],
   }),
   component: Home,
 });
-
 
 function Home() {
   const { t } = useLanguage();
@@ -39,17 +46,20 @@ function Home() {
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-velvana-ink/60" />
+        <div className="absolute inset-0 bg-velvana-ink/70" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-velvana-ink via-velvana-ink/40 to-transparent" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-32 lg:px-8">
-          <div className="max-w-4xl">
-            <h1 className="text-5xl font-medium leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-              <span className="italic text-velvana-gold">Escape.</span>
+          <div className="max-w-3xl">
+            <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.4em] text-white/60">
+              Curated journeys &middot; Kenya &amp; beyond
+            </p>
+            <h1 className="font-heading text-[clamp(2.75rem,9vw,7.5rem)] font-medium leading-[0.9]">
+              <span className="italic tracking-[-0.01em] text-velvana-gold-light">Escape.</span>
               <br />
-              <span className="font-bold">EXPLORE.</span>
+              <span className="tracking-[0.02em]">EXPLORE.</span>
               <br />
-              <span className="font-bold">EXPERIENCE.</span>
+              <span className="tracking-[0.02em]">EXPERIENCE.</span>
             </h1>
 
             <p className="mt-8 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
@@ -79,9 +89,7 @@ function Home() {
         </div>
 
         <div className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-white/50 sm:flex">
-          <span className="text-[9px] uppercase tracking-[0.35em]">
-            Discover
-          </span>
+          <span className="text-[9px] uppercase tracking-[0.35em]">Discover</span>
           <ArrowDown size={16} className="animate-bounce" />
         </div>
       </section>
@@ -97,10 +105,10 @@ function Home() {
               Curating extraordinary journeys
             </h2>
             <p className="mt-6 text-base leading-relaxed text-velvana-muted">
-              Velvana Escapes curated premium travel experiences around the world,
-              connecting travellers with remarkable destinations, authentic cultures
-              and extraordinary moments. Every journey is thoughtfully shaped around
-              discovery, connection and the feeling of experiencing the world more deeply.
+              Velvana Escapes curated premium travel experiences around the world, connecting
+              travellers with remarkable destinations, authentic cultures and extraordinary moments.
+              Every journey is thoughtfully shaped around discovery, connection and the feeling of
+              experiencing the world more deeply.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link
@@ -144,10 +152,30 @@ function Home() {
 
           <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { name: "Masai Mara", region: "Kenya", image: "/images/IMG-20260810-WA0002.jpg", href: "/destinations/masai-mara" },
-              { name: "Diani Beach", region: "Kenya", image: "/images/IMG-20260810-WA0008.jpg", href: "/destinations/diani-beach" },
-              { name: "Mount Kenya", region: "Kenya", image: "/images/IMG-20260810-WA0009.jpg", href: "/destinations/mount-kenya" },
-              { name: "Lamu Old Town", region: "Kenya", image: "/images/IMG-20260810-WA0010.jpg", href: "/destinations/lamu-old-town" },
+              {
+                name: "Masai Mara",
+                region: "Kenya",
+                image: "/images/IMG-20260810-WA0002.jpg",
+                href: "/destinations/masai-mara",
+              },
+              {
+                name: "Diani Beach",
+                region: "Kenya",
+                image: "/images/IMG-20260810-WA0008.jpg",
+                href: "/destinations/diani-beach",
+              },
+              {
+                name: "Mount Kenya",
+                region: "Kenya",
+                image: "/images/IMG-20260810-WA0009.jpg",
+                href: "/destinations/mount-kenya",
+              },
+              {
+                name: "Lamu Old Town",
+                region: "Kenya",
+                image: "/images/IMG-20260810-WA0010.jpg",
+                href: "/destinations/lamu-old-town",
+              },
             ].map((dest) => (
               <Link
                 key={dest.name}
@@ -195,27 +223,26 @@ function Home() {
               <span className="text-5xl font-medium text-velvana-gold">01</span>
               <h3 className="mt-5 text-xl font-medium">{t("home.values.purpose")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-velvana-muted">
-                To inspire people to discover the world through meaningful journeys that
-                create lasting memories, broaden perspective and celebrate the beauty
-                of humanity and the natural world.
+                To inspire people to discover the world through meaningful journeys that create
+                lasting memories, broaden perspective and celebrate the beauty of humanity and the
+                natural world.
               </p>
             </div>
             <div className="rounded-2xl border border-velvana-charcoal/5 p-8">
               <span className="text-5xl font-medium text-velvana-gold">02</span>
               <h3 className="mt-5 text-xl font-medium">{t("home.values.mission")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-velvana-muted">
-                To curate seamless, meaningful travel experiences that connect people
-                with the world&apos;s remarkable destinations, cultures, communities and
-                natural wonders.
+                To curate seamless, meaningful travel experiences that connect people with the
+                world&apos;s remarkable destinations, cultures, communities and natural wonders.
               </p>
             </div>
             <div className="rounded-2xl border border-velvana-charcoal/5 p-8">
               <span className="text-5xl font-medium text-velvana-gold">03</span>
               <h3 className="mt-5 text-xl font-medium">{t("home.values.vision")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-velvana-muted">
-                To become the world&apos;s most trusted curator of premium travel
-                experiences, inspiring people to discover, connect with and
-                appreciate the beauty cultures wonders of the world.
+                To become the world&apos;s most trusted curator of premium travel experiences,
+                inspiring people to discover, connect with and appreciate the beauty cultures
+                wonders of the world.
               </p>
             </div>
           </div>
@@ -295,7 +322,8 @@ function Home() {
               Everything you need, in one place.
             </h2>
             <p className="mt-4 text-base text-velvana-muted">
-              From flights to loyalty rewards — we&apos;ve built a complete travel experience around you.
+              From flights to loyalty rewards — we&apos;ve built a complete travel experience around
+              you.
             </p>
           </div>
 
@@ -337,9 +365,7 @@ function Home() {
                 <span className="text-3xl">🌿</span>
               </div>
               <h3 className="mt-5 text-xl font-medium text-velvana-gold">NATURE IMMERSIONS</h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/60">
-                Reconnect with nature.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-white/60">Reconnect with nature.</p>
             </div>
             <div className="rounded-2xl border border-white/10 p-8 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-velvana-green/20">
@@ -354,7 +380,9 @@ function Home() {
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-velvana-green/20">
                 <span className="text-3xl">🗺️</span>
               </div>
-              <h3 className="mt-5 text-xl font-medium text-velvana-gold">HANDPICKED DESTINATIONS</h3>
+              <h3 className="mt-5 text-xl font-medium text-velvana-gold">
+                HANDPICKED DESTINATIONS
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/60">
                 Thoughtful. Authentic. Distinctive.
               </p>
@@ -364,9 +392,7 @@ function Home() {
                 <span className="text-3xl">❤️</span>
               </div>
               <h3 className="mt-5 text-xl font-medium text-velvana-gold">MADE WITH PURPOSE</h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/60">
-                For memories that last.
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-white/60">For memories that last.</p>
             </div>
           </div>
         </div>
